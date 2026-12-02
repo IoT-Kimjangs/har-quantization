@@ -116,24 +116,20 @@ TFLite 공식 측정 도구(`benchmark_model --enable_op_profiling`)는 Mac·Win
 - INT8 입출력이 FP32보다 느린 주된 이유는 **Transformer의 LayerNormalization·어텐션 일부 연산이 (WISDM·PAMAP2 모두) INT8에서 CPU 가속(XNNPACK)을 받지 못하고 느린 기본 커널로 실행되기 때문**으로 보입니다. 특히 LayerNormalization의 `SQUARED_DIFFERENCE`가 가장 큽니다.
 - Python 측정에서 보인 입출력 변환 비용(WISDM 차이의 약 3분의 1, PAMAP2 차이의 전부)은 Python으로 변환한 구현 비용입니다. 실제 기기에서 입력을 정수로 바로 받으면 이 부분은 거의 없어질 수 있습니다.
 - 가속을 끄면 모든 모델이 비슷하게 느려지므로 "가속을 못 받는다"만으로는 부족하고, **INT8 기본 커널이 이 연산들에서 FP32보다 느린 것**이 함께 작용합니다.
-- 한계: 연산별 시간은 Mac이 아닌 리눅스 VM 결과이고 도구 표시 단위가 1 µs라 작은 연산은 0으로 보입니다. Mac 차이(1.54배)는 Windows(3.94배)보다 작으므로 Windows에서 같은 연산이 더 느린지 확인해야 합니다.
+- 한계: 연산별 시간은 Mac이 아닌 리눅스 VM 결과이고 도구 표시 단위가 1 µs라 작은 연산은 0으로 보입니다.
+
+## Windows 결과
+
+같은 두 스크립트를 Windows에서 실행한 결과는 [Windows 원인 분석 결과](windows-cause-analysis-results.md)(PR #30)에 있습니다. 요약하면 다음과 같습니다.
+
+- INT8 입출력은 Windows에서도 FP32보다 느렸습니다(기본 설정 WISDM 약 2.96배, PAMAP2 약 2.98배).
+- 입출력을 float32로 둔 INT8 모델도 FP32보다 느려, Windows에서도 Python 입출력 변환보다 모델 안쪽 INT8 실행의 비중이 큽니다.
+- 기본 delegate를 끄면 INT8 입출력이 FP32보다 WISDM 약 33배, PAMAP2 약 45배 느려 Mac(약 1.6배)보다 차이가 훨씬 컸습니다.
+- 11/10에 관측한 WISDM FP16 스레드 역전은 이번 Windows 세션에서 재현되지 않았습니다.
 
 ## 다음 단계
 
-1. **Windows 실행 (장은성):** 같은 두 스크립트를 Windows 모델·기록으로 실행합니다. 3.94배 차이와 FP16 스레드 역전이 입출력 변환·가속 켜고 끄기로 어떻게 나뉘는지가 핵심입니다.
-2. **Windows 연산별 시간:** 공식 Windows 도구가 없으므로, Windows에서 WSL2(리눅스 x86-64)로 `linux_x86-64_benchmark_model`을 실행하는 방법을 검토합니다.
-
-### Windows 실행 명령
-
-Windows 변환·양자화 결과 폴더를 `--quant-result`로 지정합니다. 모델 해시가 그 기록과 맞아야 실행됩니다.
-
-```powershell
-.venv\Scripts\python.exe scripts/quantize_wisdm_int8_float_io.py --output results/<날짜>-windows-wisdm-int8-float-io --quant-result results/2026-11-10-windows-wisdm-quantization
-.venv\Scripts\python.exe scripts/benchmark_cause.py --dataset wisdm --output results/<날짜>-windows-wisdm-cause --quant-result results/2026-11-10-windows-wisdm-quantization --float-io-result results/<날짜>-windows-wisdm-int8-float-io
-.venv\Scripts\python.exe scripts/benchmark_cause.py --dataset pamap2 --output results/<날짜>-windows-pamap2-cause --quant-result results/2026-11-10-windows-pamap2-quantization
-```
-
-PAMAP2는 Windows에서도 Mac과 같은 평가 구간 494개 순환으로 측정합니다. 기존 Windows PAMAP2 측정(복원추출, 고유 420개)과 입력 구성이 다르므로 원인 분석 결과끼리만 비교합니다. Windows에서는 아직 실행해 보지 않았습니다. 첫 실행에서 오류가 나면 해당 `.log`와 함께 알려주세요.
+1. **Windows 연산별 시간:** 공식 Windows 도구가 없으므로 WSL2(리눅스 x86-64)에서 `linux_x86-64_benchmark_model`로 측정합니다(이슈 #29). 가속 밖 INT8 연산이 Windows에서 특히 무거운 이유를 연산 단위로 확인하는 것이 목표입니다.
 
 ## 실행 환경
 
