@@ -192,7 +192,51 @@
           ]
         ]
       },
-      "agreement_with_tflite_fp32_percent": 100.0
+      "agreement_with_tflite_fp32_percent": 100.0,
+      "correct_by_participant_activity": {
+        "P1": {
+          "Sitting": [
+            105,
+            105
+          ],
+          "Standing": [
+            33,
+            33
+          ],
+          "Walking": [
+            32,
+            37
+          ]
+        },
+        "P2": {
+          "Sitting": [
+            78,
+            78
+          ],
+          "Standing": [
+            79,
+            80
+          ],
+          "Walking": [
+            54,
+            66
+          ]
+        },
+        "P3": {
+          "Sitting": [
+            69,
+            69
+          ],
+          "Standing": [
+            68,
+            68
+          ],
+          "Walking": [
+            0,
+            67
+          ]
+        }
+      }
     },
     "tflite_fp32": {
       "accuracy_percent": 85.90381426202322,
@@ -243,7 +287,51 @@
           ]
         ]
       },
-      "agreement_with_tflite_fp32_percent": 100.0
+      "agreement_with_tflite_fp32_percent": 100.0,
+      "correct_by_participant_activity": {
+        "P1": {
+          "Sitting": [
+            105,
+            105
+          ],
+          "Standing": [
+            33,
+            33
+          ],
+          "Walking": [
+            32,
+            37
+          ]
+        },
+        "P2": {
+          "Sitting": [
+            78,
+            78
+          ],
+          "Standing": [
+            79,
+            80
+          ],
+          "Walking": [
+            54,
+            66
+          ]
+        },
+        "P3": {
+          "Sitting": [
+            69,
+            69
+          ],
+          "Standing": [
+            68,
+            68
+          ],
+          "Walking": [
+            0,
+            67
+          ]
+        }
+      }
     },
     "tflite_fp16": {
       "accuracy_percent": 85.90381426202322,
@@ -294,7 +382,51 @@
           ]
         ]
       },
-      "agreement_with_tflite_fp32_percent": 100.0
+      "agreement_with_tflite_fp32_percent": 100.0,
+      "correct_by_participant_activity": {
+        "P1": {
+          "Sitting": [
+            105,
+            105
+          ],
+          "Standing": [
+            33,
+            33
+          ],
+          "Walking": [
+            32,
+            37
+          ]
+        },
+        "P2": {
+          "Sitting": [
+            78,
+            78
+          ],
+          "Standing": [
+            79,
+            80
+          ],
+          "Walking": [
+            54,
+            66
+          ]
+        },
+        "P3": {
+          "Sitting": [
+            69,
+            69
+          ],
+          "Standing": [
+            68,
+            68
+          ],
+          "Walking": [
+            0,
+            67
+          ]
+        }
+      }
     },
     "tflite_int8_dynamic": {
       "accuracy_percent": 85.7379767827529,
@@ -345,7 +477,51 @@
           ]
         ]
       },
-      "agreement_with_tflite_fp32_percent": 99.83416252072969
+      "agreement_with_tflite_fp32_percent": 99.83416252072969,
+      "correct_by_participant_activity": {
+        "P1": {
+          "Sitting": [
+            105,
+            105
+          ],
+          "Standing": [
+            33,
+            33
+          ],
+          "Walking": [
+            31,
+            37
+          ]
+        },
+        "P2": {
+          "Sitting": [
+            78,
+            78
+          ],
+          "Standing": [
+            79,
+            80
+          ],
+          "Walking": [
+            54,
+            66
+          ]
+        },
+        "P3": {
+          "Sitting": [
+            69,
+            69
+          ],
+          "Standing": [
+            68,
+            68
+          ],
+          "Walking": [
+            0,
+            67
+          ]
+        }
+      }
     },
     "tflite_int8_full": {
       "accuracy_percent": 85.7379767827529,
@@ -396,8 +572,51 @@
           ]
         ]
       },
-      "agreement_with_tflite_fp32_percent": 99.50248756218906
+      "agreement_with_tflite_fp32_percent": 99.50248756218906,
+      "correct_by_participant_activity": {
+        "P1": {
+          "Sitting": [
+            105,
+            105
+          ],
+          "Standing": [
+            33,
+            33
+          ],
+          "Walking": [
+            31,
+            37
+          ]
+        },
+        "P2": {
+          "Sitting": [
+            78,
+            78
+          ],
+          "Standing": [
+            79,
+            80
+          ],
+          "Walking": [
+            54,
+            66
+          ]
+        },
+        "P3": {
+          "Sitting": [
+            69,
+            69
+          ],
+          "Standing": [
+            68,
+            68
+          ],
+          "Walking": [
+            0,
+            67
+          ]
+        }
+      }
     }
-  },
-  "predictions_sha256": "4c53607f4eb69061102ea7534a9071bfeaa6708e593cc0e482dc3727143f3102"
+  }
 }

@@ -1,6 +1,6 @@
 # 휴대폰 데이터 평가 결과
 
-팀원 3명이 2026-12-02~03에 휴대폰(phyphox, 중력 포함 가속도, 약 100Hz)으로 녹화한 걷기·서 있기·앉기를 [평가 스크립트](../scripts/evaluate_phone_data.py)로 평가했습니다. 녹화·처리 기준은 [녹화·평가 안내](phone-data-guide.md)와 [확장·응용 실험 계획](extension-plan.md)을 따릅니다. 원본 CSV는 저장소에 없고, [지표](../results/2026-12-03-macos-phone-eval/metrics.json)와 [조각별 예측](../results/2026-12-03-macos-phone-eval/predictions.csv)만 남겼습니다.
+팀원 3명이 2026-12-02~03에 휴대폰(phyphox, 중력 포함 가속도, 약 100Hz)으로 녹화한 걷기·서 있기·앉기를 [평가 스크립트](../scripts/evaluate_phone_data.py)로 평가했습니다. 녹화·처리 기준은 [녹화·평가 안내](phone-data-guide.md)와 [확장·응용 실험 계획](extension-plan.md)을 따릅니다. 원본 CSV와 조각별 예측은 저장소에 두지 않고, 집계 [지표](../results/2026-12-03-macos-phone-eval/metrics.json)만 남겼습니다.
 
 **지표는 녹화한 3개 행동(걷기·서 있기·앉기) 기준입니다.** 모델은 6개 행동 중에서 고르며, 녹화하지 않은 행동(계단·조깅)으로 답하면 오답으로 셉니다. 6클래스 성능이 아닙니다.
 
