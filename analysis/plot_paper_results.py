@@ -2,8 +2,14 @@
 from pathlib import Path
 import matplotlib.pyplot as plt
 
-# 1. 양자화 방식
+# 1. 양자화 방식 (원논문의 모델 명칭 유지)
 models = ["FP32", "FP16", "INT8 Dynamic", "INT8 Full"]
+
+# 데이터셋별 원논문 표 번호
+paper_table = {
+    "WISDM": 7,
+    "PAMAP2": 8
+}
 
 # 2. 원논문에서 가져온 모델 크기 (KB)
 paper_data = {
@@ -15,11 +21,10 @@ paper_data = {
 output_dir = Path(__file__).resolve().parent.parent / "results" / "figures"
 output_dir.mkdir(parents=True, exist_ok=True)
 
-# 4. 데이터셋별 그래프 생성
+# 4. 데이터셋별 모델 크기 그래프 생성
 for dataset, sizes in paper_data.items():
 
     plt.figure(figsize=(9, 5))
-
     bars = plt.bar(models, sizes)
 
     # 막대 위에 수치 표시
@@ -31,20 +36,22 @@ for dataset, sizes in paper_data.items():
             ha="center"
         )
 
-    plt.title(f"{dataset} - TFLite Model Size Comparison")
+    # 수정: 그래프 제목에 원논문 출처 명시
+    plt.title(
+        f"{dataset} - TFLite Model Size "
+        f"(Paper Table {paper_table[dataset]}, KB)"
+    )
     plt.xlabel("Quantization Method")
     plt.ylabel("Model Size (KB)")
     plt.ylim(0, max(sizes) * 1.2)
 
     plt.tight_layout()
 
-    # 그래프 이미지 저장
     save_path = output_dir / f"{dataset.lower()}_model_size.png"
     plt.savefig(save_path, dpi=200)
     plt.close()
 
     print(f"Saved: {save_path}")
-
 
 
 # 5. 원논문의 추론시간 데이터 (ms)
@@ -57,7 +64,6 @@ paper_latency = {
 for dataset, latencies in paper_latency.items():
 
     plt.figure(figsize=(9, 5))
-
     bars = plt.bar(models, latencies)
 
     for bar, latency in zip(bars, latencies):
@@ -68,7 +74,11 @@ for dataset, latencies in paper_latency.items():
             ha="center"
         )
 
-    plt.title(f"{dataset} - TFLite Inference Latency")
+    # 수정: 그래프 제목에 원논문 출처 명시
+    plt.title(
+        f"{dataset} - Inference Latency "
+        f"(Paper Table {paper_table[dataset]})"
+    )
     plt.xlabel("Quantization Method")
     plt.ylabel("Inference Latency (ms)")
     plt.ylim(0, max(latencies) * 1.2)
@@ -80,4 +90,3 @@ for dataset, latencies in paper_latency.items():
     plt.close()
 
     print(f"Saved: {save_path}")
-
