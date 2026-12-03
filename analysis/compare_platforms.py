@@ -17,7 +17,7 @@ models = [
     "tflite_int8_full"
 ]
 
-labels = ["FP32", "FP16", "INT8 Dynamic", "INT8 Full"]
+labels = ["FP32", "FP16", "INT8 Dynamic", "INT8 I/O + FP32"]
 
 
 # 1. summary.csv에서 측정값 가져오기
