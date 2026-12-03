@@ -46,29 +46,41 @@ def resolve(path):
     return path if path.is_absolute() else ROOT / path
 
 
-def variants_for(float_io_dir):
-    return VARIANTS if float_io_dir else VARIANTS[:-1]
+def extra_variants(extra_dirs):
+    """Map variant name -> result folder for --extra-result folders (metrics.json 'variant', predictions.csv column)."""
+    out = {}
+    for folder in extra_dirs or []:
+        name = json.loads((folder / 'metrics.json').read_text(encoding='utf-8'))['variant']
+        out[name] = folder
+    return out
 
 
-def load_sources(dataset, quant_dir, float_io_dir):
+def variants_for(float_io_dir, extra_dirs=None):
+    base = VARIANTS if float_io_dir else VARIANTS[:-1]
+    return tuple(base) + tuple(extra_variants(extra_dirs))
+
+
+def load_sources(dataset, quant_dir, float_io_dir, extra_dirs=None):
     config_path, key = DATASETS[dataset]['prep_config']
     folder = ROOT / json.loads((ROOT / config_path).read_text(encoding='utf-8'))[key]
     preparation = json.loads((folder / 'preprocessing-summary.json').read_text(encoding='utf-8'))
     quant = json.loads((quant_dir / 'metrics.json').read_text(encoding='utf-8'))
-    paths = {name: ROOT / f'models/{dataset}_transformer_{name}.tflite' for name in variants_for(float_io_dir)}
+    paths = {name: ROOT / f'models/{dataset}_transformer_{name}.tflite' for name in variants_for(float_io_dir, extra_dirs)}
     # Mac records keep the FP32 hash at the top level; the Windows PAMAP2 record keeps it under variants.
     expected = {name: record['sha256'] for name, record in quant['variants'].items()}
     if 'fp32_model_sha256' in quant:
         expected['fp32'] = quant['fp32_model_sha256']
     if float_io_dir:
         expected['int8_float_io'] = json.loads((float_io_dir / 'metrics.json').read_text(encoding='utf-8'))['sha256']
+    for name, extra_dir in extra_variants(extra_dirs).items():
+        expected[name] = json.loads((extra_dir / 'metrics.json').read_text(encoding='utf-8'))['sha256']
     return folder, preparation, paths, expected
 
 
-def worker(dataset, variant, resolver, mode, run, output, quant_dir, float_io_dir):
+def worker(dataset, variant, resolver, mode, run, output, quant_dir, float_io_dir, extra_dirs=None):
     import numpy as np
     from ai_edge_litert.interpreter import Interpreter, OpResolverType
-    folder, preparation, paths, expected = load_sources(dataset, quant_dir, float_io_dir)
+    folder, preparation, paths, expected = load_sources(dataset, quant_dir, float_io_dir, extra_dirs)
     path = paths[variant]
     if digest(path) != expected[variant]:
         raise ValueError(f'{variant}: 모델 해시가 기록과 다릅니다.')
@@ -82,7 +94,10 @@ def worker(dataset, variant, resolver, mode, run, output, quant_dir, float_io_di
     values = np.ascontiguousarray(array[selected], dtype=np.float32)
     del array
     samples = [values[i:i + 1] for i in range(count)]
-    if variant == 'int8_float_io':
+    extras = extra_variants(extra_dirs)
+    if variant in extras:
+        prior_path, key = extras[variant] / 'predictions.csv', variant
+    elif variant == 'int8_float_io':
         prior_path, key = float_io_dir / 'predictions.csv', 'int8_float_io'
     else:
         prior_path, key = quant_dir / 'predictions.csv', variant
@@ -162,6 +177,8 @@ def main():
     parser.add_argument('--dataset', choices=sorted(DATASETS), required=True)
     parser.add_argument('--quant-result', type=Path, help='기본값: 데이터셋별 Mac 양자화 기록')
     parser.add_argument('--float-io-result', type=Path, help='INT8 실수 입출력 모델 기록 (없으면 그 모델은 제외)')
+    parser.add_argument('--extra-result', type=Path, action='append',
+                        help='추가 모델 기록 폴더(metrics.json의 variant·sha256, predictions.csv). 여러 번 지정 가능')
     parser.add_argument('--repeats', type=int, default=3)
     parser.add_argument('--worker', nargs=4, metavar=('VARIANT', 'RESOLVER', 'THREADS', 'RUN'))
     args = parser.parse_args()
@@ -170,15 +187,16 @@ def main():
     output = resolve(args.output)
     quant_dir = resolve(args.quant_result or Path(DATASETS[args.dataset]['quant_result']))
     float_io_dir = resolve(args.float_io_result) if args.float_io_result else None
-    variants = variants_for(float_io_dir)
+    extra_dirs = [resolve(p) for p in (args.extra_result or [])]
+    variants = variants_for(float_io_dir, extra_dirs)
     if args.worker:
         variant, resolver, mode, run = args.worker
-        worker(args.dataset, variant, resolver, mode, int(run), output, quant_dir, float_io_dir)
+        worker(args.dataset, variant, resolver, mode, int(run), output, quant_dir, float_io_dir, extra_dirs)
         return
     if output.exists() and any(output.iterdir()):
         raise ValueError('기존 결과를 덮어쓰지 않습니다. 다른 --output 경로를 지정해주세요.')
     import numpy as np
-    folder, preparation, paths, expected = load_sources(args.dataset, quant_dir, float_io_dir)
+    folder, preparation, paths, expected = load_sources(args.dataset, quant_dir, float_io_dir, extra_dirs)
     for name, sha in preparation['artifact_sha256'].items():
         if digest(folder / name) != sha:
             raise ValueError(f'전처리 파일 해시가 다릅니다: {name}')
@@ -198,6 +216,7 @@ def main():
         'plan': [{'variant': v, 'resolver': r, 'thread_mode': m, 'run': k} for v, r, m, k in plan],
         'quant_result': str(quant_dir.relative_to(ROOT)),
         'float_io_result': str(float_io_dir.relative_to(ROOT)) if float_io_dir else None,
+        'extra_results': [str(p.relative_to(ROOT)) for p in extra_dirs],
         'note': 'Background applications and CPU frequency were not controlled. Disabling default delegates is a diagnostic condition, not a recommended setting.',
     })
     records, started = [], time.time()
@@ -214,6 +233,8 @@ def main():
                    '--quant-result', str(quant_dir), '--worker', v, r, m, str(k)]
         if float_io_dir:
             command += ['--float-io-result', str(float_io_dir)]
+        for extra in extra_dirs:
+            command += ['--extra-result', str(extra)]
         with (output / f'{stem}.log').open('w', encoding='utf-8') as log:
             code = subprocess.call(command, env=env, stdout=log, stderr=subprocess.STDOUT)
         if code:
