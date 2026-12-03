@@ -1,0 +1,403 @@
+{
+  "scope": "Offline evaluation of team smartphone recordings. Metrics cover only the recorded activities.",
+  "recorded_activities": [
+    "Sitting",
+    "Standing",
+    "Walking"
+  ],
+  "not_recorded_activities": [
+    "Downstairs",
+    "Jogging",
+    "Upstairs"
+  ],
+  "metric_note": "3개 행동 기준 지표. 수집하지 않은 행동으로 예측하면 오답으로 셈.",
+  "processing": {
+    "trim_seconds": 5.0,
+    "split_gap_seconds": 0.5,
+    "resample_hz": 20.0,
+    "interpolation": "linear",
+    "unit_scale": "10 / 9.81 (m/s^2 to WISDM scale)",
+    "window_length": 80,
+    "window_step": 40,
+    "scaler": "WISDM training scaler (unchanged)"
+  },
+  "windows": 622,
+  "windows_by_activity": {
+    "Sitting": 271,
+    "Standing": 181,
+    "Walking": 170
+  },
+  "windows_by_participant": {
+    "P1": 175,
+    "P2": 243,
+    "P3": 204
+  },
+  "files": [
+    {
+      "file": "P1_sitting_02.csv",
+      "participant": "P1",
+      "activity": "sitting",
+      "run": "02",
+      "windows": 105,
+      "mean_magnitude_m_s2": 9.77286625823896,
+      "raw_samples_after_trim": 21250,
+      "parts": 1,
+      "parts_too_short": 0,
+      "median_raw_interval_ms": 10.032999999999959
+    },
+    {
+      "file": "P1_standing_02.csv",
+      "participant": "P1",
+      "activity": "standing",
+      "run": "02",
+      "windows": 33,
+      "mean_magnitude_m_s2": 9.84393763313029,
+      "raw_samples_after_trim": 6971,
+      "parts": 1,
+      "parts_too_short": 0,
+      "median_raw_interval_ms": 10.033999999997434
+    },
+    {
+      "file": "P1_walking_03.csv",
+      "participant": "P1",
+      "activity": "walking",
+      "run": "03",
+      "windows": 37,
+      "mean_magnitude_m_s2": 10.597376896084551,
+      "raw_samples_after_trim": 7679,
+      "parts": 1,
+      "parts_too_short": 0,
+      "median_raw_interval_ms": 10.034000000000098
+    },
+    {
+      "file": "P2_sitting_01.csv",
+      "participant": "P2",
+      "activity": "sitting",
+      "run": "01",
+      "windows": 97,
+      "mean_magnitude_m_s2": 9.805646816967366,
+      "raw_samples_after_trim": 19718,
+      "parts": 1,
+      "parts_too_short": 0,
+      "median_raw_interval_ms": 9.965999999991482
+    },
+    {
+      "file": "P2_standing_01.csv",
+      "participant": "P2",
+      "activity": "standing",
+      "run": "01",
+      "windows": 80,
+      "mean_magnitude_m_s2": 9.789429788215383,
+      "raw_samples_after_trim": 16296,
+      "parts": 1,
+      "parts_too_short": 0,
+      "median_raw_interval_ms": 9.964999999994006
+    },
+    {
+      "file": "P2_walking_01.csv",
+      "participant": "P2",
+      "activity": "walking",
+      "run": "01",
+      "windows": 66,
+      "mean_magnitude_m_s2": 10.284237826222938,
+      "raw_samples_after_trim": 13623,
+      "parts": 1,
+      "parts_too_short": 0,
+      "median_raw_interval_ms": 9.966000000005693
+    },
+    {
+      "file": "P3_sitting_01.csv",
+      "participant": "P3",
+      "activity": "sitting",
+      "run": "01",
+      "windows": 69,
+      "mean_magnitude_m_s2": 9.83973077780092,
+      "raw_samples_after_trim": 14196,
+      "parts": 1,
+      "parts_too_short": 0,
+      "median_raw_interval_ms": 9.982000000000824
+    },
+    {
+      "file": "P3_standing_01.csv",
+      "participant": "P3",
+      "activity": "standing",
+      "run": "01",
+      "windows": 68,
+      "mean_magnitude_m_s2": 9.776351481183802,
+      "raw_samples_after_trim": 13950,
+      "parts": 1,
+      "parts_too_short": 0,
+      "median_raw_interval_ms": 9.982999999976983
+    },
+    {
+      "file": "P3_walking_01.csv",
+      "participant": "P3",
+      "activity": "walking",
+      "run": "01",
+      "windows": 67,
+      "mean_magnitude_m_s2": 10.427326319246019,
+      "raw_samples_after_trim": 13732,
+      "parts": 1,
+      "parts_too_short": 0,
+      "median_raw_interval_ms": 9.979999999998768
+    }
+  ],
+  "models": {
+    "keras": {
+      "accuracy_percent": 75.88424437299035,
+      "macro_f1_percent_recorded_activities": 79.42218265712994,
+      "per_activity_recall_percent": {
+        "Sitting": 76.01476014760148,
+        "Standing": 99.4475138121547,
+        "Walking": 50.588235294117645
+      },
+      "confusion_rows_recorded_cols_all": {
+        "rows": [
+          "Sitting",
+          "Standing",
+          "Walking"
+        ],
+        "cols": [
+          "Downstairs",
+          "Jogging",
+          "Sitting",
+          "Standing",
+          "Upstairs",
+          "Walking"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            206,
+            64,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            180,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            0,
+            0,
+            71,
+            86
+          ]
+        ]
+      },
+      "agreement_with_tflite_fp32_percent": 100.0
+    },
+    "tflite_fp32": {
+      "accuracy_percent": 75.88424437299035,
+      "macro_f1_percent_recorded_activities": 79.42218265712994,
+      "per_activity_recall_percent": {
+        "Sitting": 76.01476014760148,
+        "Standing": 99.4475138121547,
+        "Walking": 50.588235294117645
+      },
+      "confusion_rows_recorded_cols_all": {
+        "rows": [
+          "Sitting",
+          "Standing",
+          "Walking"
+        ],
+        "cols": [
+          "Downstairs",
+          "Jogging",
+          "Sitting",
+          "Standing",
+          "Upstairs",
+          "Walking"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            206,
+            64,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            180,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            0,
+            0,
+            71,
+            86
+          ]
+        ]
+      },
+      "agreement_with_tflite_fp32_percent": 100.0
+    },
+    "tflite_fp16": {
+      "accuracy_percent": 75.88424437299035,
+      "macro_f1_percent_recorded_activities": 79.42218265712994,
+      "per_activity_recall_percent": {
+        "Sitting": 76.01476014760148,
+        "Standing": 99.4475138121547,
+        "Walking": 50.588235294117645
+      },
+      "confusion_rows_recorded_cols_all": {
+        "rows": [
+          "Sitting",
+          "Standing",
+          "Walking"
+        ],
+        "cols": [
+          "Downstairs",
+          "Jogging",
+          "Sitting",
+          "Standing",
+          "Upstairs",
+          "Walking"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            206,
+            64,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            180,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            0,
+            0,
+            71,
+            86
+          ]
+        ]
+      },
+      "agreement_with_tflite_fp32_percent": 100.0
+    },
+    "tflite_int8_dynamic": {
+      "accuracy_percent": 75.56270096463022,
+      "macro_f1_percent_recorded_activities": 79.10272090056681,
+      "per_activity_recall_percent": {
+        "Sitting": 75.64575645756457,
+        "Standing": 99.4475138121547,
+        "Walking": 50.0
+      },
+      "confusion_rows_recorded_cols_all": {
+        "rows": [
+          "Sitting",
+          "Standing",
+          "Walking"
+        ],
+        "cols": [
+          "Downstairs",
+          "Jogging",
+          "Sitting",
+          "Standing",
+          "Upstairs",
+          "Walking"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            205,
+            65,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            180,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            0,
+            0,
+            72,
+            85
+          ]
+        ]
+      },
+      "agreement_with_tflite_fp32_percent": 99.67845659163987
+    },
+    "tflite_int8_full": {
+      "accuracy_percent": 75.88424437299035,
+      "macro_f1_percent_recorded_activities": 79.46130943549264,
+      "per_activity_recall_percent": {
+        "Sitting": 76.38376383763837,
+        "Standing": 99.4475138121547,
+        "Walking": 50.0
+      },
+      "confusion_rows_recorded_cols_all": {
+        "rows": [
+          "Sitting",
+          "Standing",
+          "Walking"
+        ],
+        "cols": [
+          "Downstairs",
+          "Jogging",
+          "Sitting",
+          "Standing",
+          "Upstairs",
+          "Walking"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            207,
+            62,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            180,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            0,
+            0,
+            72,
+            85
+          ]
+        ]
+      },
+      "agreement_with_tflite_fp32_percent": 99.19614147909968
+    }
+  },
+  "predictions_sha256": "0bc27e666349f1263552e9a0fcadbd13bd3a08fc410a3bdbd6ef75d1c60ee580"
+}
