@@ -25,7 +25,7 @@ metrics_files = {
 }
 
 # 3. 모델 이름
-model_names = ["FP32", "FP16", "INT8 Dynamic", "INT8 Full"]
+model_names = ["FP32", "FP16", "INT8 Dynamic", "INT8 I/O + FP32"]
 variant_keys = ["fp16", "int8_dynamic", "int8_full"]
 
 # 4. 데이터셋별 정확도 분석
