@@ -1,0 +1,35 @@
+{
+  "sel_none": {
+    "kib": 117.0625,
+    "accuracy_percent": 96.71519223590892,
+    "correct": 5182,
+    "agreement_with_fp32_percent": 99.68271743187756,
+    "agreement_with_int8_float_io_percent": 100.0,
+    "kept_op_output_dtypes": [],
+    "delegate_partitions": 19
+  },
+  "sel_sqdiff": {
+    "kib": 118.03125,
+    "accuracy_percent": 96.73385591638672,
+    "correct": 5183,
+    "agreement_with_fp32_percent": 99.70138111235536,
+    "agreement_with_int8_float_io_percent": 99.98133631952221,
+    "kept_op_output_dtypes": [
+      "SQUARED_DIFFERENCE:float32"
+    ],
+    "delegate_partitions": 15
+  },
+  "sel_outside": {
+    "kib": 119.7890625,
+    "accuracy_percent": 96.7525195968645,
+    "correct": 5184,
+    "agreement_with_fp32_percent": 99.72004479283315,
+    "agreement_with_int8_float_io_percent": 99.85069055617768,
+    "kept_op_output_dtypes": [
+      "BATCH_MATMUL:float32",
+      "SOFTMAX:float32",
+      "SQUARED_DIFFERENCE:float32"
+    ],
+    "delegate_partitions": 10
+  }
+}
