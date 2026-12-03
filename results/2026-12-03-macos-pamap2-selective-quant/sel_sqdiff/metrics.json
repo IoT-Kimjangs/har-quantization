@@ -1,0 +1,53 @@
+{
+  "dataset": "pamap2",
+  "variant": "sel_sqdiff",
+  "float32_kept_ops": [
+    "SQUARED_DIFFERENCE"
+  ],
+  "purpose": "Selective INT8 quantization: listed ops left unquantized; float32 model input/output.",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "tensorflow": "2.21.0",
+  "source_keras_sha256": "bf623195e5b288bbf42c3e83cb4da7d9291401264b7c682cd5a775bfedfd943d",
+  "calibration": {
+    "windows": 300,
+    "matches_existing_int8_record": true
+  },
+  "model_bytes": 335032,
+  "kib": 327.1796875,
+  "sha256": "54017bdb97d5b4043f79c7a3474cd71333701e09a52f2d6450f6d8e404c71e6b",
+  "op_counts": {
+    "ADD": 34,
+    "BATCH_MATMUL": 6,
+    "CONV_2D": 1,
+    "DELEGATE": 19,
+    "DEQUANTIZE": 13,
+    "EXPAND_DIMS": 1,
+    "FULLY_CONNECTED": 19,
+    "GELU": 3,
+    "MEAN": 13,
+    "MUL": 21,
+    "NEG": 6,
+    "QUANTIZE": 13,
+    "RESHAPE": 13,
+    "RSQRT": 6,
+    "SOFTMAX": 4,
+    "SQUARED_DIFFERENCE": 6,
+    "TRANSPOSE": 15
+  },
+  "tensor_dtype_counts": {
+    "float32": 26,
+    "int32": 19,
+    "int8": 201
+  },
+  "kept_op_output_dtypes": [
+    "SQUARED_DIFFERENCE:float32"
+  ],
+  "accuracy_percent": 97.57085020242914,
+  "macro_f1_percent": 96.8673142822268,
+  "correct": 482,
+  "agreement_with_fp32_percent": 99.79757085020243,
+  "reference_int8_model": "int8_full",
+  "reference_int8_sha256": "d8b78d2702ef091a78a79b68e66c9da31d00ceedd6e54fca42e42d71bf2c2c3c",
+  "agreement_with_reference_int8_percent": 100.0,
+  "predictions_sha256": "f9108150e2584d13e173b7fbc61a2d60ede0554636f9cd33eb4c1f58c7b15e8e"
+}
