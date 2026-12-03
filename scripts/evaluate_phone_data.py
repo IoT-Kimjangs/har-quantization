@@ -3,6 +3,8 @@
 Input: CSV files exported from a recording app (e.g. phyphox "Acceleration with g"),
 named P<number>_<activity>_<run>.csv, e.g. P1_walking_01.csv. Only time and X/Y/Z
 acceleration are read; every other column is ignored and nothing raw is written out.
+Only aggregate metrics are saved (metrics.json). Per-window predictions are not written,
+because with participant/activity/run they would form a per-person activity record.
 
 Processing follows docs/extension-plan.md:
 - drop the first and last 5 s of each file
@@ -189,6 +191,7 @@ def main():
         'windows_by_participant': dict(sorted(Counter(m[0] for m in meta).items())),
         'files': file_stats, 'models': {},
     }
+    part = np.array([m[0] for m in meta])
     for name, pred in predictions.items():
         matrix = [[int(((truth == r) & (pred == c)).sum()) for c in range(len(labels))] for r in present]
         report['models'][name] = {
@@ -197,14 +200,12 @@ def main():
             'per_activity_recall_percent': {labels[r]: float((pred[truth == r] == r).mean() * 100) for r in present},
             'confusion_rows_recorded_cols_all': {'rows': [labels[r] for r in present], 'cols': labels, 'matrix': matrix},
             'agreement_with_tflite_fp32_percent': float((pred == predictions['tflite_fp32']).mean() * 100),
+            'correct_by_participant_activity': {
+                p: {labels[r]: [int(((part == p) & (truth == r) & (pred == r)).sum()), int(((part == p) & (truth == r)).sum())]
+                    for r in present if ((part == p) & (truth == r)).any()}
+                for p in sorted(set(part.tolist()))},
         }
     output.mkdir(parents=True, exist_ok=True)
-    with (output / 'predictions.csv').open('w', newline='', encoding='utf-8') as stream:
-        writer = csv.writer(stream, lineterminator='\n')
-        writer.writerow(['participant', 'activity', 'run', 'window', 'true_label', *VARIANTS])
-        for i, m in enumerate(meta):
-            writer.writerow([*m, *(int(predictions[v][i]) for v in VARIANTS)])
-    report['predictions_sha256'] = digest(output / 'predictions.csv')
     (output / 'metrics.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     for name, r in report['models'].items():
         print(f"{name}: 정확도 {r['accuracy_percent']:.2f}%, Macro-F1 {r['macro_f1_percent_recorded_activities']:.2f}%, "
