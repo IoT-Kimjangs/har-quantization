@@ -1,0 +1,199 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [1000]
+INFO: Min runs duration (seconds): [0]
+INFO: Num threads: [1]
+INFO: Min warmup runs: [50]
+INFO: Graph: [/mnt/c/Users/jang3/Documents/GitHub/har-quantization/models/wisdm_transformer_int8_dynamic.tflite]
+INFO: Signature to run: []
+INFO: Enable op profiling: [1]
+INFO: #threads used for CPU inference: [1]
+INFO: Use xnnpack: [1]
+INFO: Loaded model /mnt/c/Users/jang3/Documents/GitHub/har-quantization/models/wisdm_transformer_int8_dynamic.tflite
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: XNNPACK delegate created.
+INFO: Explicitly applied XNNPACK delegate, and the model graph will be partially executed by the delegate w/ 1 delegate kernels.
+INFO: The input model file size (MB): 0.11388
+INFO: Initialized session in 7.767ms.
+INFO: Running benchmark for at least 50 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=15418 first=88 curr=31 min=27 max=347 avg=32.2405 std=8 p5=28 median=30 p95=44
+
+INFO: Running benchmark for at least 1000 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=1000 first=87 curr=36 min=29 max=96 avg=32.98 std=5 p5=30 median=32 p95=43
+
+INFO: Inference timings in us: Init: 7767, First inference: 88, Warmup (avg): 32.2405, Inference (avg): 32.98
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=4.04688 overall=4.42188
+INFO: Profiling Info for Benchmark Initialization:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                 ModifyGraphWithDelegate	    0.413	    0.210	 85.569%	 85.569%	     0.000	        2	ModifyGraphWithDelegate/0
+	                         AllocateTensors	    0.071	    0.071	 14.431%	100.000%	   128.000	        1	AllocateTensors/0
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                 ModifyGraphWithDelegate	    0.413	    0.210	 85.569%	 85.569%	     0.000	        2	ModifyGraphWithDelegate/0
+	                         AllocateTensors	    0.071	    0.071	 14.431%	100.000%	   128.000	        1	AllocateTensors/0
+
+Number of nodes executed: 2
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                 ModifyGraphWithDelegate	        1	     0.421	    85.569%	    85.569%	     0.000	        2
+	                         AllocateTensors	        1	     0.071	    14.431%	   100.000%	   128.000	        1
+
+Timings (microseconds): count=1 curr=492
+Memory (bytes): count=0
+2 nodes observed
+
+
+
+INFO: Operator-wise Profiling Info for Regular Benchmark Runs:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                             EXPAND_DIMS	    0.002	    0.000	  4.264%	  4.264%	     0.000	        1	[functional_1/conv1d_1_1/convolution/ExpandDims]:0
+	                 Convert (NC, F32, QDU8)	    0.002	    0.000	  0.233%	  4.496%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):0
+	Convolution (NHWC, QDU8, F32, QC8W) IGEMM	    0.002	    0.000	  0.194%	  4.690%	     0.000	        1	Delegate/Convolution (NHWC, QDU8, F32, QC8W) IGEMM:1
+	                          Copy (NC, X32)	    0.000	    0.000	  0.000%	  4.690%	     0.000	        1	Delegate/Copy (NC, X32):2
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.039%	  4.729%	     0.000	        1	Delegate/Binary Elementwise (ND):3
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.000%	  4.729%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):4
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.001	    0.000	  0.116%	  4.845%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:5
+	                          Copy (NC, X32)	    0.000	    0.000	  0.000%	  4.845%	     0.000	        1	Delegate/Copy (NC, X32):6
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	  4.845%	     0.000	        1	Delegate/Binary Elementwise (ND):7
+	           Transpose (ND, X32) Transpose	    0.000	    0.000	  0.000%	  4.845%	     0.000	        1	Delegate/Transpose (ND, X32) Transpose:8
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.155%	  5.000%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):9
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.001	    0.000	  0.969%	  5.969%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:10
+	                          Copy (NC, X32)	    0.000	    0.000	  0.000%	  5.969%	     0.000	        1	Delegate/Copy (NC, X32):11
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	  5.969%	     0.000	        1	Delegate/Binary Elementwise (ND):12
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	  5.969%	     0.000	        1	Delegate/Binary Elementwise (ND):13
+	           Transpose (ND, X32) Transpose	    0.000	    0.000	  0.000%	  5.969%	     0.000	        1	Delegate/Transpose (ND, X32) Transpose:14
+	    Batch Matrix Multiply (NC, F32) GEMM	    0.004	    0.000	  2.093%	  8.062%	     0.000	        1	Delegate/Batch Matrix Multiply (NC, F32) GEMM:15
+	           Transpose (ND, X32) Transpose	    0.000	    0.000	  0.388%	  8.450%	     0.000	        1	Delegate/Transpose (ND, X32) Transpose:16
+	                       Softmax (NC, F32)	    0.002	    0.001	 38.953%	 47.403%	     0.000	        1	Delegate/Softmax (NC, F32):17
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.000%	 47.403%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):18
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.000	    0.000	  0.271%	 47.674%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:19
+	                          Copy (NC, X32)	    0.000	    0.000	  0.000%	 47.674%	     0.000	        1	Delegate/Copy (NC, X32):20
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.310%	 47.984%	     0.000	        1	Delegate/Binary Elementwise (ND):21
+	           Transpose (ND, X32) Transpose	    0.000	    0.000	  0.000%	 47.984%	     0.000	        1	Delegate/Transpose (ND, X32) Transpose:22
+	    Batch Matrix Multiply (NC, F32) GEMM	    0.000	    0.000	  1.550%	 49.535%	     0.000	        1	Delegate/Batch Matrix Multiply (NC, F32) GEMM:23
+	           Transpose (ND, X32) Transpose	    0.000	    0.000	  0.388%	 49.922%	     0.000	        1	Delegate/Transpose (ND, X32) Transpose:24
+	                          Copy (NC, X32)	    0.000	    0.000	  0.000%	 49.922%	     0.000	        1	Delegate/Copy (NC, X32):25
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.000%	 49.922%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):26
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.000	    0.000	  0.039%	 49.961%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:27
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 49.961%	     0.000	        1	Delegate/Binary Elementwise (ND):28
+	                          Mean (ND) Mean	    0.000	    0.000	  0.000%	 49.961%	     0.000	        1	Delegate/Mean (ND) Mean:29
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.000%	 49.961%	     0.000	        1	Delegate/Unary Elementwise (NC):30
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 49.961%	     0.000	        1	Delegate/Binary Elementwise (ND):31
+	                          Mean (ND) Mean	    0.000	    0.000	  0.000%	 49.961%	     0.000	        1	Delegate/Mean (ND) Mean:32
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 49.961%	     0.000	        1	Delegate/Binary Elementwise (ND):33
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.078%	 50.039%	     0.000	        1	Delegate/Unary Elementwise (NC):34
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.116%	 50.155%	     0.000	        1	Delegate/Binary Elementwise (ND):35
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.078%	 50.233%	     0.000	        1	Delegate/Binary Elementwise (ND):36
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 50.233%	     0.000	        1	Delegate/Binary Elementwise (ND):37
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 50.233%	     0.000	        1	Delegate/Binary Elementwise (ND):38
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 50.233%	     0.000	        1	Delegate/Binary Elementwise (ND):39
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.000%	 50.233%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):40
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.000	    0.000	  0.736%	 50.969%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:41
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.698%	 51.667%	     0.000	        1	Delegate/Unary Elementwise (NC):42
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.349%	 52.016%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):43
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.000	    0.000	  0.039%	 52.054%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:44
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 52.054%	     0.000	        1	Delegate/Binary Elementwise (ND):45
+	                          Mean (ND) Mean	    0.000	    0.000	  0.000%	 52.054%	     0.000	        1	Delegate/Mean (ND) Mean:46
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.000%	 52.054%	     0.000	        1	Delegate/Unary Elementwise (NC):47
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.039%	 52.093%	     0.000	        1	Delegate/Binary Elementwise (ND):48
+	                          Mean (ND) Mean	    0.000	    0.000	  0.000%	 52.093%	     0.000	        1	Delegate/Mean (ND) Mean:49
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 52.093%	     0.000	        1	Delegate/Binary Elementwise (ND):50
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.000%	 52.093%	     0.000	        1	Delegate/Unary Elementwise (NC):51
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 52.093%	     0.000	        1	Delegate/Binary Elementwise (ND):52
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.039%	 52.132%	     0.000	        1	Delegate/Binary Elementwise (ND):53
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 52.132%	     0.000	        1	Delegate/Binary Elementwise (ND):54
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 52.132%	     0.000	        1	Delegate/Binary Elementwise (ND):55
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 52.132%	     0.000	        1	Delegate/Binary Elementwise (ND):56
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.000%	 52.132%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):57
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.000	    0.000	  0.388%	 52.519%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:58
+	                          Copy (NC, X32)	    0.000	    0.000	  0.000%	 52.519%	     0.000	        1	Delegate/Copy (NC, X32):59
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 52.519%	     0.000	        1	Delegate/Binary Elementwise (ND):60
+	           Transpose (ND, X32) Transpose	    0.000	    0.000	  2.132%	 54.651%	     0.000	        1	Delegate/Transpose (ND, X32) Transpose:61
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.000%	 54.651%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):62
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.000	    0.000	  0.000%	 54.651%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:63
+	                          Copy (NC, X32)	    0.000	    0.000	  0.000%	 54.651%	     0.000	        1	Delegate/Copy (NC, X32):64
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 54.651%	     0.000	        1	Delegate/Binary Elementwise (ND):65
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 54.651%	     0.000	        1	Delegate/Binary Elementwise (ND):66
+	           Transpose (ND, X32) Transpose	    0.000	    0.000	  0.000%	 54.651%	     0.000	        1	Delegate/Transpose (ND, X32) Transpose:67
+	    Batch Matrix Multiply (NC, F32) GEMM	    0.001	    0.000	  1.938%	 56.589%	     0.000	        1	Delegate/Batch Matrix Multiply (NC, F32) GEMM:68
+	           Transpose (ND, X32) Transpose	    0.000	    0.000	  0.000%	 56.589%	     0.000	        1	Delegate/Transpose (ND, X32) Transpose:69
+	                       Softmax (NC, F32)	    0.001	    0.001	 39.380%	 95.969%	     0.000	        1	Delegate/Softmax (NC, F32):70
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.349%	 96.318%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):71
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.000	    0.000	  0.039%	 96.357%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:72
+	                          Copy (NC, X32)	    0.000	    0.000	  0.000%	 96.357%	     0.000	        1	Delegate/Copy (NC, X32):73
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 96.357%	     0.000	        1	Delegate/Binary Elementwise (ND):74
+	           Transpose (ND, X32) Transpose	    0.000	    0.000	  0.000%	 96.357%	     0.000	        1	Delegate/Transpose (ND, X32) Transpose:75
+	    Batch Matrix Multiply (NC, F32) GEMM	    0.000	    0.000	  0.078%	 96.434%	     0.000	        1	Delegate/Batch Matrix Multiply (NC, F32) GEMM:76
+	           Transpose (ND, X32) Transpose	    0.000	    0.000	  0.194%	 96.628%	     0.000	        1	Delegate/Transpose (ND, X32) Transpose:77
+	                          Copy (NC, X32)	    0.000	    0.000	  0.000%	 96.628%	     0.000	        1	Delegate/Copy (NC, X32):78
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.775%	 97.403%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):79
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.000	    0.000	  0.659%	 98.062%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:80
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 98.062%	     0.000	        1	Delegate/Binary Elementwise (ND):81
+	                          Mean (ND) Mean	    0.000	    0.000	  0.000%	 98.062%	     0.000	        1	Delegate/Mean (ND) Mean:82
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.000%	 98.062%	     0.000	        1	Delegate/Unary Elementwise (NC):83
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.465%	 98.527%	     0.000	        1	Delegate/Binary Elementwise (ND):84
+	                          Mean (ND) Mean	    0.000	    0.000	  0.000%	 98.527%	     0.000	        1	Delegate/Mean (ND) Mean:85
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 98.527%	     0.000	        1	Delegate/Binary Elementwise (ND):86
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.349%	 98.876%	     0.000	        1	Delegate/Unary Elementwise (NC):87
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 98.876%	     0.000	        1	Delegate/Binary Elementwise (ND):88
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 98.876%	     0.000	        1	Delegate/Binary Elementwise (ND):89
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 98.876%	     0.000	        1	Delegate/Binary Elementwise (ND):90
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 98.876%	     0.000	        1	Delegate/Binary Elementwise (ND):91
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 98.876%	     0.000	        1	Delegate/Binary Elementwise (ND):92
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.000%	 98.876%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):93
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.000	    0.000	  0.543%	 99.419%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:94
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.000%	 99.419%	     0.000	        1	Delegate/Unary Elementwise (NC):95
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.000%	 99.419%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):96
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.000	    0.000	  0.078%	 99.496%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:97
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 99.496%	     0.000	        1	Delegate/Binary Elementwise (ND):98
+	                          Mean (ND) Mean	    0.000	    0.000	  0.000%	 99.496%	     0.000	        1	Delegate/Mean (ND) Mean:99
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.000%	 99.496%	     0.000	        1	Delegate/Unary Elementwise (NC):100
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 99.496%	     0.000	        1	Delegate/Binary Elementwise (ND):101
+	                          Mean (ND) Mean	    0.000	    0.000	  0.000%	 99.496%	     0.000	        1	Delegate/Mean (ND) Mean:102
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 99.496%	     0.000	        1	Delegate/Binary Elementwise (ND):103
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.000%	 99.496%	     0.000	        1	Delegate/Unary Elementwise (NC):104
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 99.496%	     0.000	        1	Delegate/Binary Elementwise (ND):105
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.465%	 99.961%	     0.000	        1	Delegate/Binary Elementwise (ND):106
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 99.961%	     0.000	        1	Delegate/Binary Elementwise (ND):107
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 99.961%	     0.000	        1	Delegate/Binary Elementwise (ND):108
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.000%	 99.961%	     0.000	        1	Delegate/Binary Elementwise (ND):109
+	                          Mean (ND) Mean	    0.000	    0.000	  0.000%	 99.961%	     0.000	        1	Delegate/Mean (ND) Mean:110
+	          Fully Connected (NC, F32) GEMM	    0.000	    0.000	  0.039%	100.000%	     0.000	        1	Delegate/Fully Connected (NC, F32) GEMM:111
+	                       Softmax (NC, F32)	    0.000	    0.000	  0.000%	100.000%	     0.000	        1	Delegate/Softmax (NC, F32):112
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                       Softmax (NC, F32)	    0.001	    0.001	 39.380%	 39.380%	     0.000	        1	Delegate/Softmax (NC, F32):70
+	                       Softmax (NC, F32)	    0.002	    0.001	 38.953%	 78.333%	     0.000	        1	Delegate/Softmax (NC, F32):17
+	                             EXPAND_DIMS	    0.002	    0.000	  4.264%	 82.597%	     0.000	        1	[functional_1/conv1d_1_1/convolution/ExpandDims]:0
+	           Transpose (ND, X32) Transpose	    0.000	    0.000	  2.132%	 84.729%	     0.000	        1	Delegate/Transpose (ND, X32) Transpose:61
+	    Batch Matrix Multiply (NC, F32) GEMM	    0.004	    0.000	  2.093%	 86.822%	     0.000	        1	Delegate/Batch Matrix Multiply (NC, F32) GEMM:15
+	    Batch Matrix Multiply (NC, F32) GEMM	    0.001	    0.000	  1.938%	 88.760%	     0.000	        1	Delegate/Batch Matrix Multiply (NC, F32) GEMM:68
+	    Batch Matrix Multiply (NC, F32) GEMM	    0.000	    0.000	  1.550%	 90.310%	     0.000	        1	Delegate/Batch Matrix Multiply (NC, F32) GEMM:23
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.001	    0.000	  0.969%	 91.279%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:10
+	                 Convert (NC, F32, QDU8)	    0.000	    0.000	  0.775%	 92.054%	     0.000	        1	Delegate/Convert (NC, F32, QDU8):79
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	    0.000	    0.000	  0.736%	 92.791%	     0.000	        1	Delegate/Fully Connected (NC, QDU8, F32, QC8W) GEMM:41
+
+Number of nodes executed: 114
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                       Softmax (NC, F32)	        3	     0.002	   100.000%	   100.000%	     0.000	        3
+	                  Unary Elementwise (NC)	       10	     0.000	     0.000%	   100.000%	     0.000	       10
+	           Transpose (ND, X32) Transpose	       10	     0.000	     0.000%	   100.000%	     0.000	       10
+	                          Mean (ND) Mean	        9	     0.000	     0.000%	   100.000%	     0.000	        9
+	Fully Connected (NC, QDU8, F32, QC8W) GEMM	       12	     0.000	     0.000%	   100.000%	     0.000	       12
+	          Fully Connected (NC, F32) GEMM	        1	     0.000	     0.000%	   100.000%	     0.000	        1
+	                             EXPAND_DIMS	        1	     0.000	     0.000%	   100.000%	     0.000	        1
+	                          Copy (NC, X32)	        9	     0.000	     0.000%	   100.000%	     0.000	        9
+	Convolution (NHWC, QDU8, F32, QC8W) IGEMM	        1	     0.000	     0.000%	   100.000%	     0.000	        1
+	                 Convert (NC, F32, QDU8)	       13	     0.000	     0.000%	   100.000%	     0.000	       13
+	                 Binary Elementwise (ND)	       41	     0.000	     0.000%	   100.000%	     0.000	       41
+	    Batch Matrix Multiply (NC, F32) GEMM	        4	     0.000	     0.000%	   100.000%	     0.000	        4
+
+Timings (microseconds): count=1000 first=16 curr=2 min=2 max=58 avg=2.58 std=2
+Memory (bytes): count=0
+114 nodes observed

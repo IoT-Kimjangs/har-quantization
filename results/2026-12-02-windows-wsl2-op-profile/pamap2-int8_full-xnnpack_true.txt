@@ -1,0 +1,162 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [1000]
+INFO: Min runs duration (seconds): [0]
+INFO: Num threads: [1]
+INFO: Min warmup runs: [50]
+INFO: Graph: [/mnt/c/Users/jang3/Documents/GitHub/har-quantization/models/pamap2_transformer_int8_full.tflite]
+INFO: Signature to run: []
+INFO: Enable op profiling: [1]
+INFO: #threads used for CPU inference: [1]
+INFO: Use xnnpack: [1]
+INFO: Loaded model /mnt/c/Users/jang3/Documents/GitHub/har-quantization/models/pamap2_transformer_int8_full.tflite
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: XNNPACK delegate created.
+INFO: Explicitly applied XNNPACK delegate, and the model graph will be partially executed by the delegate w/ 25 delegate kernels.
+INFO: The input model file size (MB): 0.33452
+INFO: Initialized session in 10.634ms.
+INFO: Running benchmark for at least 50 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=2168 first=321 curr=219 min=198 max=556 avg=230.384 std=23 p5=204 median=228 p95=261
+
+INFO: Running benchmark for at least 1000 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=1000 first=560 curr=248 min=202 max=1812 avg=237.554 std=59 p5=203 median=234 p95=268
+
+INFO: Inference timings in us: Init: 10634, First inference: 321, Warmup (avg): 230.384, Inference (avg): 237.554
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=4.57812 overall=4.95312
+INFO: Profiling Info for Benchmark Initialization:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                 ModifyGraphWithDelegate	    0.846	    0.441	 77.145%	 77.145%	     0.000	        2	ModifyGraphWithDelegate/0
+	                         AllocateTensors	    0.261	    0.261	 22.855%	100.000%	   264.000	        1	AllocateTensors/0
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                 ModifyGraphWithDelegate	    0.846	    0.441	 77.145%	 77.145%	     0.000	        2	ModifyGraphWithDelegate/0
+	                         AllocateTensors	    0.261	    0.261	 22.855%	100.000%	   264.000	        1	AllocateTensors/0
+
+Number of nodes executed: 2
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                 ModifyGraphWithDelegate	        1	     0.881	    77.145%	    77.145%	     0.000	        2
+	                         AllocateTensors	        1	     0.261	    22.855%	   100.000%	   264.000	        1
+
+Timings (microseconds): count=1 curr=1142
+Memory (bytes): count=0
+2 nodes observed
+
+
+
+INFO: Operator-wise Profiling Info for Regular Benchmark Runs:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                                 SOFTMAX	    0.000	    0.000	  0.113%	  0.113%	     0.000	        1	[StatefulPartitionedCall_1:0]:159
+	    Fully Connected (NC, QS8, QC8W) GEMM	    0.000	    0.000	  0.000%	  0.113%	     0.000	        1	Delegate/Fully Connected (NC, QS8, QC8W) GEMM:6
+	                          Mean (ND) Mean	    0.001	    0.000	  0.003%	  0.116%	     0.000	        1	Delegate/Mean (ND) Mean:5
+	                                   RSQRT	    0.003	    0.001	  0.713%	  0.830%	     0.000	        1	[functional_1/layer_normalization_5_1/Rsqrt]:151
+	                                     ADD	    0.001	    0.000	  0.194%	  1.024%	     0.000	        1	[functional_1/layer_normalization_5_1/add]:150
+	                      SQUARED_DIFFERENCE	    0.032	    0.017	  9.020%	 10.044%	     0.000	        1	[functional_1/layer_normalization_5_1/moments/SquaredDifference]:148
+	                                    GELU	    0.002	    0.001	  0.645%	 10.690%	     0.000	        1	[functional_1/dense_4_1/Gelu/mul_2;;functional_1/dense_4_1/Gelu/mul;functional_1/dense_4_1/Gelu/Neg;functional_1/dense_4_1/Gelu/mul_1;functional_1/dense_4_1/Gelu/Erfc]:141
+	                                   RSQRT	    0.003	    0.001	  0.737%	 11.426%	     0.000	        1	[functional_1/layer_normalization_4_1/Rsqrt]:134
+	                                     ADD	    0.001	    0.000	  0.177%	 11.603%	     0.000	        1	[functional_1/layer_normalization_4_1/add]:133
+	                      SQUARED_DIFFERENCE	    0.033	    0.017	  8.994%	 20.596%	     0.000	        1	[functional_1/layer_normalization_4_1/moments/SquaredDifference]:131
+	                            BATCH_MATMUL	    0.007	    0.004	  1.955%	 22.551%	     0.000	        1	[functional_1/multi_head_attention_2_1/MatMul_1]:122
+	                                 SOFTMAX	    0.011	    0.005	  2.784%	 25.335%	     0.000	        1	[functional_1/multi_head_attention_2_1/softmax_2_1/Softmax]:117
+	                            BATCH_MATMUL	    0.007	    0.004	  1.996%	 27.331%	     0.000	        1	[functional_1/multi_head_attention_2_1/MatMul]:115
+	                                     ADD	    0.007	    0.003	  1.884%	 29.215%	     0.000	        1	[functional_1/multi_head_attention_2_1/key_1/Add]:108
+	                                   RSQRT	    0.003	    0.001	  0.707%	 29.922%	     0.000	        1	[functional_1/layer_normalization_3_1/Rsqrt]:100
+	                                     ADD	    0.001	    0.000	  0.171%	 30.093%	     0.000	        1	[functional_1/layer_normalization_3_1/add]:99
+	                      SQUARED_DIFFERENCE	    0.033	    0.017	  9.012%	 39.105%	     0.000	        1	[functional_1/layer_normalization_3_1/moments/SquaredDifference]:97
+	                                    GELU	    0.003	    0.001	  0.625%	 39.730%	     0.000	        1	[functional_1/dense_2_1/Gelu/mul_2;;functional_1/dense_2_1/Gelu/mul;functional_1/dense_2_1/Gelu/Neg;functional_1/dense_2_1/Gelu/mul_1;functional_1/dense_2_1/Gelu/Erfc]:90
+	                             EXPAND_DIMS	    0.002	    0.000	  0.066%	 39.796%	     0.000	        1	[functional_1/conv1d_1_1/convolution/ExpandDims]:0
+	           Convolution (NHWC, QC8) IGEMM	    0.011	    0.002	  1.143%	 40.938%	     0.000	        1	Delegate/Convolution (NHWC, QC8) IGEMM:0
+	                           Copy (NC, X8)	    0.000	    0.000	  0.000%	 40.938%	     0.000	        4	Delegate/Copy (NC, X8):1
+	                 Binary Elementwise (ND)	    0.001	    0.000	  0.030%	 40.968%	     0.000	        7	Delegate/Binary Elementwise (ND):2
+	    Fully Connected (NC, QS8, QC8W) GEMM	    0.006	    0.001	  0.491%	 41.459%	     0.000	        1	Delegate/Fully Connected (NC, QS8, QC8W) GEMM:3
+	                           Copy (NC, X8)	    0.000	    0.000	  0.000%	 41.459%	     0.000	        1	Delegate/Copy (NC, X8):4
+	    Fully Connected (NC, QS8, QC8W) GEMM	    0.009	    0.001	  4.334%	 45.793%	     0.000	        6	Delegate/Fully Connected (NC, QS8, QC8W) GEMM:5
+	                           Copy (NC, X8)	    0.000	    0.000	  0.008%	 45.802%	     0.000	        3	Delegate/Copy (NC, X8):6
+	                 Binary Elementwise (ND)	    0.003	    0.000	  0.005%	 45.807%	     0.000	        1	Delegate/Binary Elementwise (ND):7
+	                 Binary Elementwise (ND)	    0.003	    0.000	  0.003%	 45.810%	     0.000	        1	Delegate/Binary Elementwise (ND):8
+	            Transpose (ND, X8) Transpose	    0.002	    0.000	  0.004%	 45.815%	     0.000	        1	Delegate/Transpose (ND, X8) Transpose:9
+	    Fully Connected (NC, QS8, QC8W) GEMM	    0.004	    0.001	  0.473%	 46.287%	     0.000	        1	Delegate/Fully Connected (NC, QS8, QC8W) GEMM:10
+	                           Copy (NC, X8)	    0.000	    0.000	  0.000%	 46.287%	     0.000	        1	Delegate/Copy (NC, X8):11
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.002%	 46.289%	     0.000	        1	Delegate/Binary Elementwise (ND):12
+	            Transpose (ND, X8) Transpose	    0.000	    0.000	  0.015%	 46.305%	     0.000	        1	Delegate/Transpose (ND, X8) Transpose:13
+	                                     ADD	    0.010	    0.004	  1.949%	 48.254%	     0.000	        1	[functional_1/multi_head_attention_1/key_1/Add]:6
+	            Transpose (ND, X8) Transpose	    0.000	    0.000	  0.036%	 48.290%	     0.000	        9	Delegate/Transpose (ND, X8) Transpose:0
+	                            BATCH_MATMUL	    0.013	    0.004	  2.117%	 50.406%	     0.000	        1	[functional_1/multi_head_attention_1/MatMul]:13
+	                                 SOFTMAX	    0.012	    0.005	  2.814%	 53.221%	     0.000	        1	[functional_1/multi_head_attention_1/softmax_1/Softmax]:15
+	                            BATCH_MATMUL	    0.008	    0.004	  1.950%	 55.170%	     0.000	        1	[functional_1/multi_head_attention_1/MatMul_1]:20
+	    Fully Connected (NC, QS8, QC8W) GEMM	    0.002	    0.001	  1.378%	 56.548%	     0.000	        3	Delegate/Fully Connected (NC, QS8, QC8W) GEMM:2
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.047%	 56.595%	     0.000	        9	Delegate/Binary Elementwise (ND):3
+	                          Mean (ND) Mean	    0.001	    0.000	  0.007%	 56.602%	     0.000	        3	Delegate/Mean (ND) Mean:4
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.004%	 56.606%	     0.000	        6	Delegate/Unary Elementwise (NC):5
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.000%	 56.606%	     0.000	        3	Delegate/Unary Elementwise (NC):6
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.002%	 56.608%	     0.000	        3	Delegate/Unary Elementwise (NC):7
+	                      SQUARED_DIFFERENCE	    0.034	    0.017	  9.259%	 65.867%	     0.000	        1	[functional_1/layer_normalization_1/moments/SquaredDifference]:29
+	                          Mean (ND) Mean	    0.000	    0.000	  0.015%	 65.882%	     0.000	        6	Delegate/Mean (ND) Mean:0
+	                                     ADD	    0.002	    0.000	  0.203%	 66.085%	     0.000	        1	[functional_1/layer_normalization_1/add]:31
+	                                   RSQRT	    0.003	    0.001	  0.749%	 66.834%	     0.000	        1	[functional_1/layer_normalization_1/Rsqrt]:32
+	                 Binary Elementwise (ND)	    0.001	    0.000	  0.024%	 66.859%	     0.000	        6	Delegate/Binary Elementwise (ND):0
+	                 Binary Elementwise (ND)	    0.001	    0.000	  0.099%	 66.958%	     0.000	        9	Delegate/Binary Elementwise (ND):1
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.018%	 66.977%	     0.000	        6	Delegate/Binary Elementwise (ND):4
+	                                    GELU	    0.002	    0.001	  0.631%	 67.608%	     0.000	        1	[functional_1/dense_1/Gelu/mul_2;;functional_1/dense_1/Gelu/mul;functional_1/dense_1/Gelu/Neg;functional_1/dense_1/Gelu/mul_1;functional_1/dense_1/Gelu/Erfc]:39
+	    Fully Connected (NC, QS8, QC8W) GEMM	    0.004	    0.001	  1.784%	 69.391%	     0.000	        3	Delegate/Fully Connected (NC, QS8, QC8W) GEMM:0
+	                          Mean (ND) Mean	    0.000	    0.000	  0.004%	 69.395%	     0.000	        3	Delegate/Mean (ND) Mean:2
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.008%	 69.403%	     0.000	        3	Delegate/Unary Elementwise (NC):3
+	                  Unary Elementwise (NC)	    0.000	    0.000	  0.000%	 69.403%	     0.000	        3	Delegate/Unary Elementwise (NC):4
+	                      SQUARED_DIFFERENCE	    0.033	    0.017	  9.061%	 78.464%	     0.000	        1	[functional_1/layer_normalization_1_2/moments/SquaredDifference]:46
+	                                     ADD	    0.001	    0.000	  0.170%	 78.634%	     0.000	        1	[functional_1/layer_normalization_1_2/add]:48
+	                                   RSQRT	    0.003	    0.001	  0.708%	 79.342%	     0.000	        1	[functional_1/layer_normalization_1_2/Rsqrt]:49
+	    Fully Connected (NC, QS8, QC8W) GEMM	    0.002	    0.001	  0.949%	 80.291%	     0.000	        2	Delegate/Fully Connected (NC, QS8, QC8W) GEMM:7
+	                           Copy (NC, X8)	    0.000	    0.000	  0.002%	 80.293%	     0.000	        2	Delegate/Copy (NC, X8):8
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.011%	 80.304%	     0.000	        2	Delegate/Binary Elementwise (ND):9
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.019%	 80.323%	     0.000	        2	Delegate/Binary Elementwise (ND):10
+	            Transpose (ND, X8) Transpose	    0.000	    0.000	  0.026%	 80.349%	     0.000	        2	Delegate/Transpose (ND, X8) Transpose:11
+	    Fully Connected (NC, QS8, QC8W) GEMM	    0.002	    0.001	  0.912%	 81.261%	     0.000	        2	Delegate/Fully Connected (NC, QS8, QC8W) GEMM:12
+	                           Copy (NC, X8)	    0.000	    0.000	  0.000%	 81.261%	     0.000	        2	Delegate/Copy (NC, X8):13
+	                 Binary Elementwise (ND)	    0.000	    0.000	  0.002%	 81.263%	     0.000	        2	Delegate/Binary Elementwise (ND):14
+	            Transpose (ND, X8) Transpose	    0.000	    0.000	  0.001%	 81.263%	     0.000	        2	Delegate/Transpose (ND, X8) Transpose:15
+	                                   RSQRT	    0.003	    0.001	  0.725%	 81.989%	     0.000	        1	[functional_1/layer_normalization_2_1/Rsqrt]:83
+	                                     ADD	    0.001	    0.000	  0.151%	 82.140%	     0.000	        1	[functional_1/layer_normalization_2_1/add]:82
+	                      SQUARED_DIFFERENCE	    0.033	    0.017	  9.134%	 91.274%	     0.000	        1	[functional_1/layer_normalization_2_1/moments/SquaredDifference]:80
+	                                     ADD	    0.007	    0.004	  1.906%	 93.180%	     0.000	        1	[functional_1/multi_head_attention_1_2/key_1/Add]:57
+	                            BATCH_MATMUL	    0.007	    0.004	  2.079%	 95.259%	     0.000	        1	[functional_1/multi_head_attention_1_2/MatMul]:64
+	                                 SOFTMAX	    0.010	    0.005	  2.785%	 98.045%	     0.000	        1	[functional_1/multi_head_attention_1_2/softmax_1_1/Softmax]:66
+	                            BATCH_MATMUL	    0.007	    0.004	  1.955%	100.000%	     0.000	        1	[functional_1/multi_head_attention_1_2/MatMul_1]:71
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                      SQUARED_DIFFERENCE	    0.034	    0.017	  9.259%	  9.259%	     0.000	        1	[functional_1/layer_normalization_1/moments/SquaredDifference]:29
+	                      SQUARED_DIFFERENCE	    0.033	    0.017	  9.134%	 18.393%	     0.000	        1	[functional_1/layer_normalization_2_1/moments/SquaredDifference]:80
+	                      SQUARED_DIFFERENCE	    0.033	    0.017	  9.061%	 27.454%	     0.000	        1	[functional_1/layer_normalization_1_2/moments/SquaredDifference]:46
+	                      SQUARED_DIFFERENCE	    0.032	    0.017	  9.020%	 36.474%	     0.000	        1	[functional_1/layer_normalization_5_1/moments/SquaredDifference]:148
+	                      SQUARED_DIFFERENCE	    0.033	    0.017	  9.012%	 45.486%	     0.000	        1	[functional_1/layer_normalization_3_1/moments/SquaredDifference]:97
+	                      SQUARED_DIFFERENCE	    0.033	    0.017	  8.994%	 54.480%	     0.000	        1	[functional_1/layer_normalization_4_1/moments/SquaredDifference]:131
+	                                 SOFTMAX	    0.012	    0.005	  2.814%	 57.294%	     0.000	        1	[functional_1/multi_head_attention_1/softmax_1/Softmax]:15
+	                                 SOFTMAX	    0.010	    0.005	  2.785%	 60.080%	     0.000	        1	[functional_1/multi_head_attention_1_2/softmax_1_1/Softmax]:66
+	                                 SOFTMAX	    0.011	    0.005	  2.784%	 62.863%	     0.000	        1	[functional_1/multi_head_attention_2_1/softmax_2_1/Softmax]:117
+	                            BATCH_MATMUL	    0.013	    0.004	  2.117%	 64.980%	     0.000	        1	[functional_1/multi_head_attention_1/MatMul]:13
+
+Number of nodes executed: 75
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                      SQUARED_DIFFERENCE	        6	     0.097	    59.146%	    59.146%	     0.000	        6
+	                            BATCH_MATMUL	        6	     0.018	    10.976%	    70.122%	     0.000	        6
+	                                 SOFTMAX	        4	     0.015	     9.146%	    79.268%	     0.000	        4
+	    Fully Connected (NC, QS8, QC8W) GEMM	        8	     0.014	     8.537%	    87.805%	     0.000	       19
+	                                     ADD	        9	     0.009	     5.488%	    93.293%	     0.000	        9
+	                                   RSQRT	        6	     0.006	     3.659%	    96.951%	     0.000	        6
+	                                    GELU	        3	     0.003	     1.829%	    98.780%	     0.000	        3
+	           Convolution (NHWC, QC8) IGEMM	        1	     0.002	     1.220%	   100.000%	     0.000	        1
+	                  Unary Elementwise (NC)	        5	     0.000	     0.000%	   100.000%	     0.000	       18
+	            Transpose (ND, X8) Transpose	        5	     0.000	     0.000%	   100.000%	     0.000	       15
+	                          Mean (ND) Mean	        4	     0.000	     0.000%	   100.000%	     0.000	       13
+	                             EXPAND_DIMS	        1	     0.000	     0.000%	   100.000%	     0.000	        1
+	                           Copy (NC, X8)	        6	     0.000	     0.000%	   100.000%	     0.000	       13
+	                 Binary Elementwise (ND)	       11	     0.000	     0.000%	   100.000%	     0.000	       46
+
+Timings (microseconds): count=1000 first=439 curr=196 min=145 max=513 avg=184.066 std=27
+Memory (bytes): count=0
+75 nodes observed

@@ -1,0 +1,229 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [1000]
+INFO: Min runs duration (seconds): [0]
+INFO: Num threads: [1]
+INFO: Min warmup runs: [50]
+INFO: Graph: [/mnt/c/Users/jang3/Documents/GitHub/har-quantization/models/pamap2_transformer_fp32.tflite]
+INFO: Signature to run: []
+INFO: Enable op profiling: [1]
+INFO: #threads used for CPU inference: [1]
+INFO: Use xnnpack: [0]
+INFO: Loaded model /mnt/c/Users/jang3/Documents/GitHub/har-quantization/models/pamap2_transformer_fp32.tflite
+INFO: The input model file size (MB): 1.02089
+INFO: Initialized session in 6.655ms.
+INFO: Running benchmark for at least 50 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=1326 first=1670 curr=353 min=306 max=1670 avg=376.376 std=71 p5=315 median=365 p95=433
+
+INFO: Running benchmark for at least 1000 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=1000 first=444 curr=360 min=318 max=867 avg=377.595 std=54 p5=327 median=367 p95=439
+
+INFO: Inference timings in us: Init: 6655, First inference: 1670, Warmup (avg): 376.376, Inference (avg): 377.595
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=3.28125 overall=4.35156
+INFO: Profiling Info for Benchmark Initialization:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                         AllocateTensors	    0.146	    0.146	100.000%	100.000%	     0.000	        1	AllocateTensors/0
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                         AllocateTensors	    0.146	    0.146	100.000%	100.000%	     0.000	        1	AllocateTensors/0
+
+Number of nodes executed: 1
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                         AllocateTensors	        1	     0.146	   100.000%	   100.000%	     0.000	        1
+
+Timings (microseconds): count=1 curr=146
+Memory (bytes): count=0
+1 nodes observed
+
+
+
+INFO: Operator-wise Profiling Info for Regular Benchmark Runs:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                             EXPAND_DIMS	    0.001	    0.000	  0.076%	  0.076%	     0.000	        1	[functional_1/conv1d_1_1/convolution/ExpandDims]:0
+	                                 CONV_2D	    0.032	    0.014	  3.723%	  3.799%	     0.000	        1	[functional_1/conv1d_1_1/convolution2]:1
+	                                 RESHAPE	    0.000	    0.000	  0.022%	  3.820%	     0.000	        1	[functional_1/conv1d_1_1/convolution/Squeeze]:2
+	                                     ADD	    0.002	    0.001	  0.140%	  3.961%	     0.000	        1	[functional_1/Add;functional_1/conv1d_1_1/Squeeze;functional_1/conv1d_1_1/BiasAdd;Const1]:3
+	                         FULLY_CONNECTED	    0.009	    0.007	  1.826%	  5.786%	     0.000	        1	[functional_1/multi_head_attention_1/key_1/MatMul1]:4
+	                                 RESHAPE	    0.000	    0.000	  0.022%	  5.808%	     0.000	        1	[functional_1/multi_head_attention_1/key_1/Reshape_1]:5
+	                                     ADD	    0.001	    0.001	  0.150%	  5.958%	     0.000	        1	[functional_1/multi_head_attention_1/key_1/Add]:6
+	                               TRANSPOSE	    0.002	    0.001	  0.291%	  6.249%	     0.000	        1	[functional_1/multi_head_attention_1/transpose]:7
+	                         FULLY_CONNECTED	    0.008	    0.007	  1.820%	  8.069%	     0.000	        1	[functional_1/multi_head_attention_1/query_1/MatMul1]:8
+	                                 RESHAPE	    0.000	    0.000	  0.019%	  8.088%	     0.000	        1	[functional_1/multi_head_attention_1/query_1/Reshape_1]:9
+	                                     ADD	    0.000	    0.000	  0.132%	  8.220%	     0.000	        1	[functional_1/multi_head_attention_1/query_1/Add]:10
+	                                     MUL	    0.001	    0.001	  0.147%	  8.367%	     0.000	        1	[functional_1/multi_head_attention_1/Mul]:11
+	                               TRANSPOSE	    0.001	    0.001	  0.300%	  8.667%	     0.000	        1	[functional_1/multi_head_attention_1/transpose_1]:12
+	                            BATCH_MATMUL	    0.017	    0.016	  4.310%	 12.977%	     0.000	        1	[functional_1/multi_head_attention_1/MatMul]:13
+	                               TRANSPOSE	    0.001	    0.001	  0.251%	 13.228%	     0.000	        1	[functional_1/multi_head_attention_1/transpose_2]:14
+	                                 SOFTMAX	    0.006	    0.004	  0.996%	 14.224%	     0.000	        1	[functional_1/multi_head_attention_1/softmax_1/Softmax]:15
+	                         FULLY_CONNECTED	    0.007	    0.007	  1.806%	 16.031%	     0.000	        1	[functional_1/multi_head_attention_1/value_1/MatMul1]:16
+	                                 RESHAPE	    0.000	    0.000	  0.017%	 16.048%	     0.000	        1	[functional_1/multi_head_attention_1/value_1/Reshape_1]:17
+	                                     ADD	    0.001	    0.001	  0.136%	 16.184%	     0.000	        1	[functional_1/multi_head_attention_1/value_1/Add]:18
+	                               TRANSPOSE	    0.001	    0.001	  0.275%	 16.459%	     0.000	        1	[functional_1/multi_head_attention_1/transpose_3]:19
+	                            BATCH_MATMUL	    0.015	    0.015	  4.020%	 20.479%	     0.000	        1	[functional_1/multi_head_attention_1/MatMul_1]:20
+	                               TRANSPOSE	    0.001	    0.001	  0.295%	 20.774%	     0.000	        1	[functional_1/multi_head_attention_1/transpose_4]:21
+	                                 RESHAPE	    0.000	    0.000	  0.018%	 20.792%	     0.000	        1	[functional_1/multi_head_attention_1/attention_output_1/Reshape]:22
+	                         FULLY_CONNECTED	    0.008	    0.007	  1.807%	 22.600%	     0.000	        1	[functional_1/multi_head_attention_1/attention_output_1/MatMul;functional_1/multi_head_attention_1/attention_output_1/BiasAdd]:23
+	                                     ADD	    0.000	    0.000	  0.121%	 22.721%	     0.000	        1	[functional_1/Add_1]:24
+	                                    MEAN	    0.003	    0.000	  0.129%	 22.850%	     0.000	        1	[functional_1/layer_normalization_1/moments/mean]:25
+	                                     NEG	    0.000	    0.000	  0.034%	 22.884%	     0.000	        1	[functional_1/layer_normalization_1/Neg]:26
+	                      SQUARED_DIFFERENCE	    0.004	    0.003	  0.920%	 23.804%	     0.000	        1	[functional_1/layer_normalization_1/moments/SquaredDifference]:27
+	                                    MEAN	    0.001	    0.000	  0.096%	 23.900%	     0.000	        1	[functional_1/layer_normalization_1/moments/variance]:28
+	                                     ADD	    0.000	    0.000	  0.058%	 23.958%	     0.000	        1	[functional_1/layer_normalization_1/add]:29
+	                                   RSQRT	    0.001	    0.000	  0.053%	 24.011%	     0.000	        1	[functional_1/layer_normalization_1/Rsqrt]:30
+	                                     MUL	    0.000	    0.001	  0.147%	 24.158%	     0.000	        1	[functional_1/layer_normalization_1/mul]:31
+	                                     MUL	    0.001	    0.000	  0.121%	 24.279%	     0.000	        1	[functional_1/layer_normalization_1/mul_1]:32
+	                                     ADD	    0.001	    0.000	  0.127%	 24.407%	     0.000	        1	[functional_1/layer_normalization_1/add_1]:33
+	                                     MUL	    0.000	    0.000	  0.114%	 24.521%	     0.000	        1	[functional_1/layer_normalization_1/mul_2]:34
+	                                     ADD	    0.001	    0.000	  0.109%	 24.630%	     0.000	        1	[functional_1/layer_normalization_1/add_2]:35
+	                         FULLY_CONNECTED	    0.014	    0.013	  3.474%	 28.104%	     0.000	        1	[functional_1/dense_1/MatMul;functional_1/dense_1/BiasAdd]:36
+	                                    GELU	    0.013	    0.009	  2.304%	 30.408%	     0.000	        1	[functional_1/dense_1/Gelu/mul_2;;functional_1/dense_1/Gelu/mul;functional_1/dense_1/Gelu/Neg;functional_1/dense_1/Gelu/mul_1;functional_1/dense_1/Gelu/Erfc]:37
+	                         FULLY_CONNECTED	    0.014	    0.013	  3.459%	 33.867%	     0.000	        1	[functional_1/dense_1_2/MatMul;functional_1/dense_1_2/BiasAdd]:38
+	                                     ADD	    0.000	    0.000	  0.115%	 33.982%	     0.000	        1	[functional_1/Add_2]:39
+	                                    MEAN	    0.001	    0.000	  0.104%	 34.086%	     0.000	        1	[functional_1/layer_normalization_1_2/moments/mean]:40
+	                                     NEG	    0.000	    0.000	  0.029%	 34.115%	     0.000	        1	[functional_1/layer_normalization_1_2/Neg]:41
+	                      SQUARED_DIFFERENCE	    0.004	    0.003	  0.893%	 35.008%	     0.000	        1	[functional_1/layer_normalization_1_2/moments/SquaredDifference]:42
+	                                    MEAN	    0.000	    0.000	  0.095%	 35.103%	     0.000	        1	[functional_1/layer_normalization_1_2/moments/variance]:43
+	                                     ADD	    0.001	    0.000	  0.052%	 35.155%	     0.000	        1	[functional_1/layer_normalization_1_2/add]:44
+	                                   RSQRT	    0.000	    0.000	  0.036%	 35.191%	     0.000	        1	[functional_1/layer_normalization_1_2/Rsqrt]:45
+	                                     MUL	    0.000	    0.001	  0.141%	 35.333%	     0.000	        1	[functional_1/layer_normalization_1_2/mul]:46
+	                                     MUL	    0.001	    0.000	  0.124%	 35.456%	     0.000	        1	[functional_1/layer_normalization_1_2/mul_1]:47
+	                                     ADD	    0.000	    0.001	  0.138%	 35.594%	     0.000	        1	[functional_1/layer_normalization_1_2/add_1]:48
+	                                     MUL	    0.001	    0.001	  0.143%	 35.738%	     0.000	        1	[functional_1/layer_normalization_1_2/mul_2]:49
+	                                     ADD	    0.000	    0.000	  0.109%	 35.847%	     0.000	        1	[functional_1/layer_normalization_1_2/add_2]:50
+	                         FULLY_CONNECTED	    0.007	    0.007	  1.811%	 37.657%	     0.000	        1	[functional_1/multi_head_attention_1_2/key_1/MatMul1]:51
+	                                 RESHAPE	    0.000	    0.000	  0.022%	 37.680%	     0.000	        1	[functional_1/multi_head_attention_1_2/key_1/Reshape_1]:52
+	                                     ADD	    0.000	    0.001	  0.136%	 37.816%	     0.000	        1	[functional_1/multi_head_attention_1_2/key_1/Add]:53
+	                               TRANSPOSE	    0.001	    0.001	  0.283%	 38.099%	     0.000	        1	[functional_1/multi_head_attention_1_2/transpose]:54
+	                         FULLY_CONNECTED	    0.008	    0.007	  1.802%	 39.901%	     0.000	        1	[functional_1/multi_head_attention_1_2/query_1/MatMul1]:55
+	                                 RESHAPE	    0.000	    0.000	  0.019%	 39.920%	     0.000	        1	[functional_1/multi_head_attention_1_2/query_1/Reshape_1]:56
+	                                     ADD	    0.000	    0.001	  0.141%	 40.060%	     0.000	        1	[functional_1/multi_head_attention_1_2/query_1/Add]:57
+	                                     MUL	    0.001	    0.000	  0.128%	 40.189%	     0.000	        1	[functional_1/multi_head_attention_1_2/Mul]:58
+	                               TRANSPOSE	    0.001	    0.001	  0.296%	 40.485%	     0.000	        1	[functional_1/multi_head_attention_1_2/transpose_1]:59
+	                            BATCH_MATMUL	    0.016	    0.016	  4.326%	 44.811%	     0.000	        1	[functional_1/multi_head_attention_1_2/MatMul]:60
+	                               TRANSPOSE	    0.001	    0.001	  0.249%	 45.059%	     0.000	        1	[functional_1/multi_head_attention_1_2/transpose_2]:61
+	                                 SOFTMAX	    0.004	    0.004	  0.986%	 46.046%	     0.000	        1	[functional_1/multi_head_attention_1_2/softmax_1_1/Softmax]:62
+	                         FULLY_CONNECTED	    0.007	    0.007	  1.805%	 47.851%	     0.000	        1	[functional_1/multi_head_attention_1_2/value_1/MatMul1]:63
+	                                 RESHAPE	    0.000	    0.000	  0.015%	 47.866%	     0.000	        1	[functional_1/multi_head_attention_1_2/value_1/Reshape_1]:64
+	                                     ADD	    0.000	    0.001	  0.137%	 48.003%	     0.000	        1	[functional_1/multi_head_attention_1_2/value_1/Add]:65
+	                               TRANSPOSE	    0.001	    0.001	  0.275%	 48.278%	     0.000	        1	[functional_1/multi_head_attention_1_2/transpose_3]:66
+	                            BATCH_MATMUL	    0.015	    0.015	  4.050%	 52.328%	     0.000	        1	[functional_1/multi_head_attention_1_2/MatMul_1]:67
+	                               TRANSPOSE	    0.001	    0.001	  0.286%	 52.615%	     0.000	        1	[functional_1/multi_head_attention_1_2/transpose_4]:68
+	                                 RESHAPE	    0.000	    0.000	  0.017%	 52.632%	     0.000	        1	[functional_1/multi_head_attention_1_2/attention_output_1/Reshape]:69
+	                         FULLY_CONNECTED	    0.008	    0.007	  1.842%	 54.474%	     0.000	        1	[functional_1/multi_head_attention_1_2/attention_output_1/MatMul;functional_1/multi_head_attention_1_2/attention_output_1/BiasAdd]:70
+	                                     ADD	    0.001	    0.000	  0.126%	 54.600%	     0.000	        1	[functional_1/Add_3]:71
+	                                    MEAN	    0.001	    0.000	  0.110%	 54.709%	     0.000	        1	[functional_1/layer_normalization_2_1/moments/mean]:72
+	                                     NEG	    0.000	    0.000	  0.031%	 54.740%	     0.000	        1	[functional_1/layer_normalization_2_1/Neg]:73
+	                      SQUARED_DIFFERENCE	    0.003	    0.003	  0.889%	 55.629%	     0.000	        1	[functional_1/layer_normalization_2_1/moments/SquaredDifference]:74
+	                                    MEAN	    0.000	    0.000	  0.087%	 55.716%	     0.000	        1	[functional_1/layer_normalization_2_1/moments/variance]:75
+	                                     ADD	    0.001	    0.000	  0.055%	 55.771%	     0.000	        1	[functional_1/layer_normalization_2_1/add]:76
+	                                   RSQRT	    0.000	    0.000	  0.040%	 55.811%	     0.000	        1	[functional_1/layer_normalization_2_1/Rsqrt]:77
+	                                     MUL	    0.001	    0.001	  0.138%	 55.949%	     0.000	        1	[functional_1/layer_normalization_2_1/mul]:78
+	                                     MUL	    0.000	    0.000	  0.125%	 56.073%	     0.000	        1	[functional_1/layer_normalization_2_1/mul_1]:79
+	                                     ADD	    0.001	    0.000	  0.130%	 56.203%	     0.000	        1	[functional_1/layer_normalization_2_1/add_1]:80
+	                                     MUL	    0.000	    0.000	  0.118%	 56.321%	     0.000	        1	[functional_1/layer_normalization_2_1/mul_2]:81
+	                                     ADD	    0.001	    0.000	  0.109%	 56.430%	     0.000	        1	[functional_1/layer_normalization_2_1/add_2]:82
+	                         FULLY_CONNECTED	    0.013	    0.013	  3.458%	 59.888%	     0.000	        1	[functional_1/dense_2_1/MatMul;functional_1/dense_2_1/BiasAdd]:83
+	                                    GELU	    0.012	    0.009	  2.361%	 62.249%	     0.000	        1	[functional_1/dense_2_1/Gelu/mul_2;;functional_1/dense_2_1/Gelu/mul;functional_1/dense_2_1/Gelu/Neg;functional_1/dense_2_1/Gelu/mul_1;functional_1/dense_2_1/Gelu/Erfc]:84
+	                         FULLY_CONNECTED	    0.015	    0.013	  3.475%	 65.724%	     0.000	        1	[functional_1/dense_3_1/MatMul;functional_1/dense_3_1/BiasAdd]:85
+	                                     ADD	    0.000	    0.000	  0.113%	 65.836%	     0.000	        1	[functional_1/Add_4]:86
+	                                    MEAN	    0.001	    0.000	  0.108%	 65.945%	     0.000	        1	[functional_1/layer_normalization_3_1/moments/mean]:87
+	                                     NEG	    0.000	    0.000	  0.033%	 65.978%	     0.000	        1	[functional_1/layer_normalization_3_1/Neg]:88
+	                      SQUARED_DIFFERENCE	    0.003	    0.003	  0.886%	 66.863%	     0.000	        1	[functional_1/layer_normalization_3_1/moments/SquaredDifference]:89
+	                                    MEAN	    0.000	    0.000	  0.108%	 66.972%	     0.000	        1	[functional_1/layer_normalization_3_1/moments/variance]:90
+	                                     ADD	    0.001	    0.000	  0.052%	 67.023%	     0.000	        1	[functional_1/layer_normalization_3_1/add]:91
+	                                   RSQRT	    0.000	    0.000	  0.040%	 67.063%	     0.000	        1	[functional_1/layer_normalization_3_1/Rsqrt]:92
+	                                     MUL	    0.000	    0.001	  0.140%	 67.203%	     0.000	        1	[functional_1/layer_normalization_3_1/mul]:93
+	                                     MUL	    0.001	    0.000	  0.115%	 67.318%	     0.000	        1	[functional_1/layer_normalization_3_1/mul_1]:94
+	                                     ADD	    0.000	    0.001	  0.136%	 67.454%	     0.000	        1	[functional_1/layer_normalization_3_1/add_1]:95
+	                                     MUL	    0.001	    0.000	  0.107%	 67.561%	     0.000	        1	[functional_1/layer_normalization_3_1/mul_2]:96
+	                                     ADD	    0.000	    0.000	  0.106%	 67.667%	     0.000	        1	[functional_1/layer_normalization_3_1/add_2]:97
+	                         FULLY_CONNECTED	    0.007	    0.007	  1.838%	 69.505%	     0.000	        1	[functional_1/multi_head_attention_2_1/key_1/MatMul1]:98
+	                                 RESHAPE	    0.000	    0.000	  0.020%	 69.525%	     0.000	        1	[functional_1/multi_head_attention_2_1/key_1/Reshape_1]:99
+	                                     ADD	    0.000	    0.000	  0.134%	 69.659%	     0.000	        1	[functional_1/multi_head_attention_2_1/key_1/Add]:100
+	                               TRANSPOSE	    0.001	    0.001	  0.282%	 69.941%	     0.000	        1	[functional_1/multi_head_attention_2_1/transpose]:101
+	                         FULLY_CONNECTED	    0.008	    0.007	  1.806%	 71.748%	     0.000	        1	[functional_1/multi_head_attention_2_1/query_1/MatMul1]:102
+	                                 RESHAPE	    0.000	    0.000	  0.017%	 71.765%	     0.000	        1	[functional_1/multi_head_attention_2_1/query_1/Reshape_1]:103
+	                                     ADD	    0.000	    0.001	  0.142%	 71.907%	     0.000	        1	[functional_1/multi_head_attention_2_1/query_1/Add]:104
+	                                     MUL	    0.001	    0.000	  0.129%	 72.036%	     0.000	        1	[functional_1/multi_head_attention_2_1/Mul]:105
+	                               TRANSPOSE	    0.001	    0.001	  0.293%	 72.329%	     0.000	        1	[functional_1/multi_head_attention_2_1/transpose_1]:106
+	                            BATCH_MATMUL	    0.016	    0.016	  4.298%	 76.627%	     0.000	        1	[functional_1/multi_head_attention_2_1/MatMul]:107
+	                               TRANSPOSE	    0.001	    0.001	  0.251%	 76.878%	     0.000	        1	[functional_1/multi_head_attention_2_1/transpose_2]:108
+	                                 SOFTMAX	    0.003	    0.004	  1.006%	 77.884%	     0.000	        1	[functional_1/multi_head_attention_2_1/softmax_2_1/Softmax]:109
+	                         FULLY_CONNECTED	    0.008	    0.007	  1.808%	 79.692%	     0.000	        1	[functional_1/multi_head_attention_2_1/value_1/MatMul1]:110
+	                                 RESHAPE	    0.000	    0.000	  0.022%	 79.714%	     0.000	        1	[functional_1/multi_head_attention_2_1/value_1/Reshape_1]:111
+	                                     ADD	    0.000	    0.000	  0.131%	 79.845%	     0.000	        1	[functional_1/multi_head_attention_2_1/value_1/Add]:112
+	                               TRANSPOSE	    0.001	    0.001	  0.269%	 80.114%	     0.000	        1	[functional_1/multi_head_attention_2_1/transpose_3]:113
+	                            BATCH_MATMUL	    0.014	    0.015	  4.007%	 84.121%	     0.000	        1	[functional_1/multi_head_attention_2_1/MatMul_1]:114
+	                               TRANSPOSE	    0.001	    0.001	  0.296%	 84.417%	     0.000	        1	[functional_1/multi_head_attention_2_1/transpose_4]:115
+	                                 RESHAPE	    0.000	    0.000	  0.012%	 84.429%	     0.000	        1	[functional_1/multi_head_attention_2_1/attention_output_1/Reshape]:116
+	                         FULLY_CONNECTED	    0.008	    0.007	  1.833%	 86.261%	     0.000	        1	[functional_1/multi_head_attention_2_1/attention_output_1/MatMul;functional_1/multi_head_attention_2_1/attention_output_1/BiasAdd]:117
+	                                     ADD	    0.000	    0.000	  0.118%	 86.379%	     0.000	        1	[functional_1/Add_5]:118
+	                                    MEAN	    0.001	    0.000	  0.112%	 86.491%	     0.000	        1	[functional_1/layer_normalization_4_1/moments/mean]:119
+	                                     NEG	    0.000	    0.000	  0.034%	 86.525%	     0.000	        1	[functional_1/layer_normalization_4_1/Neg]:120
+	                      SQUARED_DIFFERENCE	    0.003	    0.003	  0.897%	 87.422%	     0.000	        1	[functional_1/layer_normalization_4_1/moments/SquaredDifference]:121
+	                                    MEAN	    0.001	    0.000	  0.089%	 87.511%	     0.000	        1	[functional_1/layer_normalization_4_1/moments/variance]:122
+	                                     ADD	    0.000	    0.000	  0.057%	 87.568%	     0.000	        1	[functional_1/layer_normalization_4_1/add]:123
+	                                   RSQRT	    0.000	    0.000	  0.045%	 87.612%	     0.000	        1	[functional_1/layer_normalization_4_1/Rsqrt]:124
+	                                     MUL	    0.001	    0.001	  0.144%	 87.757%	     0.000	        1	[functional_1/layer_normalization_4_1/mul]:125
+	                                     MUL	    0.000	    0.000	  0.117%	 87.873%	     0.000	        1	[functional_1/layer_normalization_4_1/mul_1]:126
+	                                     ADD	    0.001	    0.000	  0.127%	 88.001%	     0.000	        1	[functional_1/layer_normalization_4_1/add_1]:127
+	                                     MUL	    0.000	    0.000	  0.106%	 88.106%	     0.000	        1	[functional_1/layer_normalization_4_1/mul_2]:128
+	                                     ADD	    0.001	    0.000	  0.106%	 88.212%	     0.000	        1	[functional_1/layer_normalization_4_1/add_2]:129
+	                         FULLY_CONNECTED	    0.014	    0.013	  3.452%	 91.665%	     0.000	        1	[functional_1/dense_4_1/MatMul;functional_1/dense_4_1/BiasAdd]:130
+	                                    GELU	    0.013	    0.009	  2.422%	 94.087%	     0.000	        1	[functional_1/dense_4_1/Gelu/mul_2;;functional_1/dense_4_1/Gelu/mul;functional_1/dense_4_1/Gelu/Neg;functional_1/dense_4_1/Gelu/mul_1;functional_1/dense_4_1/Gelu/Erfc]:131
+	                         FULLY_CONNECTED	    0.014	    0.013	  3.479%	 97.567%	     0.000	        1	[functional_1/dense_5_1/MatMul;functional_1/dense_5_1/BiasAdd]:132
+	                                     ADD	    0.001	    0.000	  0.119%	 97.685%	     0.000	        1	[functional_1/Add_6]:133
+	                                    MEAN	    0.000	    0.000	  0.105%	 97.790%	     0.000	        1	[functional_1/layer_normalization_5_1/moments/mean]:134
+	                                     NEG	    0.000	    0.000	  0.030%	 97.820%	     0.000	        1	[functional_1/layer_normalization_5_1/Neg]:135
+	                      SQUARED_DIFFERENCE	    0.003	    0.003	  0.886%	 98.706%	     0.000	        1	[functional_1/layer_normalization_5_1/moments/SquaredDifference]:136
+	                                    MEAN	    0.001	    0.000	  0.099%	 98.805%	     0.000	        1	[functional_1/layer_normalization_5_1/moments/variance]:137
+	                                     ADD	    0.000	    0.000	  0.054%	 98.860%	     0.000	        1	[functional_1/layer_normalization_5_1/add]:138
+	                                   RSQRT	    0.000	    0.000	  0.040%	 98.899%	     0.000	        1	[functional_1/layer_normalization_5_1/Rsqrt]:139
+	                                     MUL	    0.001	    0.001	  0.138%	 99.038%	     0.000	        1	[functional_1/layer_normalization_5_1/mul]:140
+	                                     MUL	    0.001	    0.000	  0.121%	 99.159%	     0.000	        1	[functional_1/layer_normalization_5_1/mul_1]:141
+	                                     ADD	    0.000	    0.000	  0.128%	 99.286%	     0.000	        1	[functional_1/layer_normalization_5_1/add_1]:142
+	                                     MUL	    0.001	    0.000	  0.109%	 99.395%	     0.000	        1	[functional_1/layer_normalization_5_1/mul_2]:143
+	                                     ADD	    0.000	    0.000	  0.094%	 99.490%	     0.000	        1	[functional_1/layer_normalization_5_1/add_2]:144
+	                                    MEAN	    0.001	    0.001	  0.154%	 99.643%	     0.000	        1	[functional_1/global_average_pooling1d_1/Mean]:145
+	                         FULLY_CONNECTED	    0.001	    0.001	  0.268%	 99.911%	     0.000	        1	[functional_1/dense_6_1/MatMul;functional_1/dense_6_1/BiasAdd]:146
+	                                 SOFTMAX	    0.001	    0.000	  0.089%	100.000%	     0.000	        1	[StatefulPartitionedCall_1:0]:147
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                            BATCH_MATMUL	    0.016	    0.016	  4.326%	  4.326%	     0.000	        1	[functional_1/multi_head_attention_1_2/MatMul]:60
+	                            BATCH_MATMUL	    0.017	    0.016	  4.310%	  8.636%	     0.000	        1	[functional_1/multi_head_attention_1/MatMul]:13
+	                            BATCH_MATMUL	    0.016	    0.016	  4.298%	 12.934%	     0.000	        1	[functional_1/multi_head_attention_2_1/MatMul]:107
+	                            BATCH_MATMUL	    0.015	    0.015	  4.050%	 16.984%	     0.000	        1	[functional_1/multi_head_attention_1_2/MatMul_1]:67
+	                            BATCH_MATMUL	    0.015	    0.015	  4.020%	 21.004%	     0.000	        1	[functional_1/multi_head_attention_1/MatMul_1]:20
+	                            BATCH_MATMUL	    0.014	    0.015	  4.007%	 25.011%	     0.000	        1	[functional_1/multi_head_attention_2_1/MatMul_1]:114
+	                                 CONV_2D	    0.032	    0.014	  3.723%	 28.734%	     0.000	        1	[functional_1/conv1d_1_1/convolution2]:1
+	                         FULLY_CONNECTED	    0.014	    0.013	  3.479%	 32.213%	     0.000	        1	[functional_1/dense_5_1/MatMul;functional_1/dense_5_1/BiasAdd]:132
+	                         FULLY_CONNECTED	    0.015	    0.013	  3.475%	 35.688%	     0.000	        1	[functional_1/dense_3_1/MatMul;functional_1/dense_3_1/BiasAdd]:85
+	                         FULLY_CONNECTED	    0.014	    0.013	  3.474%	 39.162%	     0.000	        1	[functional_1/dense_1/MatMul;functional_1/dense_1/BiasAdd]:36
+
+Number of nodes executed: 148
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                         FULLY_CONNECTED	       19	     0.144	    46.753%	    46.753%	     0.000	       19
+	                            BATCH_MATMUL	        6	     0.089	    28.896%	    75.649%	     0.000	        6
+	                                    GELU	        3	     0.024	     7.792%	    83.442%	     0.000	        3
+	                      SQUARED_DIFFERENCE	        6	     0.018	     5.844%	    89.286%	     0.000	        6
+	                                 CONV_2D	        1	     0.013	     4.221%	    93.506%	     0.000	        1
+	                               TRANSPOSE	       15	     0.011	     3.571%	    97.078%	     0.000	       15
+	                                 SOFTMAX	        4	     0.009	     2.922%	   100.000%	     0.000	        4
+	                                   RSQRT	        6	     0.000	     0.000%	   100.000%	     0.000	        6
+	                                 RESHAPE	       13	     0.000	     0.000%	   100.000%	     0.000	       13
+	                                     NEG	        6	     0.000	     0.000%	   100.000%	     0.000	        6
+	                                     MUL	       21	     0.000	     0.000%	   100.000%	     0.000	       21
+	                                    MEAN	       13	     0.000	     0.000%	   100.000%	     0.000	       13
+	                             EXPAND_DIMS	        1	     0.000	     0.000%	   100.000%	     0.000	        1
+	                                     ADD	       34	     0.000	     0.000%	   100.000%	     0.000	       34
+
+Timings (microseconds): count=1000 first=432 curr=354 min=309 max=849 avg=370.458 std=53
+Memory (bytes): count=0
+148 nodes observed
