@@ -21,15 +21,15 @@
     "window_step": 40,
     "scaler": "WISDM training scaler (unchanged)"
   },
-  "windows": 622,
+  "windows": 603,
   "windows_by_activity": {
-    "Sitting": 271,
+    "Sitting": 252,
     "Standing": 181,
     "Walking": 170
   },
   "windows_by_participant": {
     "P1": 175,
-    "P2": 243,
+    "P2": 224,
     "P3": 204
   },
   "files": [
@@ -70,16 +70,16 @@
       "median_raw_interval_ms": 10.034000000000098
     },
     {
-      "file": "P2_sitting_01.csv",
+      "file": "P2_sitting_02.csv",
       "participant": "P2",
       "activity": "sitting",
-      "run": "01",
-      "windows": 97,
-      "mean_magnitude_m_s2": 9.805646816967366,
-      "raw_samples_after_trim": 19718,
+      "run": "02",
+      "windows": 78,
+      "mean_magnitude_m_s2": 9.777511771965624,
+      "raw_samples_after_trim": 16009,
       "parts": 1,
       "parts_too_short": 0,
-      "median_raw_interval_ms": 9.965999999991482
+      "median_raw_interval_ms": 9.964999999994006
     },
     {
       "file": "P2_standing_01.csv",
@@ -144,10 +144,10 @@
   ],
   "models": {
     "keras": {
-      "accuracy_percent": 75.88424437299035,
-      "macro_f1_percent_recorded_activities": 79.42218265712994,
+      "accuracy_percent": 85.90381426202322,
+      "macro_f1_percent_recorded_activities": 88.97016389658357,
       "per_activity_recall_percent": {
-        "Sitting": 76.01476014760148,
+        "Sitting": 100.0,
         "Standing": 99.4475138121547,
         "Walking": 50.588235294117645
       },
@@ -167,10 +167,10 @@
         ],
         "matrix": [
           [
-            1,
             0,
-            206,
-            64,
+            0,
+            252,
+            0,
             0,
             0
           ],
@@ -195,10 +195,10 @@
       "agreement_with_tflite_fp32_percent": 100.0
     },
     "tflite_fp32": {
-      "accuracy_percent": 75.88424437299035,
-      "macro_f1_percent_recorded_activities": 79.42218265712994,
+      "accuracy_percent": 85.90381426202322,
+      "macro_f1_percent_recorded_activities": 88.97016389658357,
       "per_activity_recall_percent": {
-        "Sitting": 76.01476014760148,
+        "Sitting": 100.0,
         "Standing": 99.4475138121547,
         "Walking": 50.588235294117645
       },
@@ -218,10 +218,10 @@
         ],
         "matrix": [
           [
-            1,
             0,
-            206,
-            64,
+            0,
+            252,
+            0,
             0,
             0
           ],
@@ -246,10 +246,10 @@
       "agreement_with_tflite_fp32_percent": 100.0
     },
     "tflite_fp16": {
-      "accuracy_percent": 75.88424437299035,
-      "macro_f1_percent_recorded_activities": 79.42218265712994,
+      "accuracy_percent": 85.90381426202322,
+      "macro_f1_percent_recorded_activities": 88.97016389658357,
       "per_activity_recall_percent": {
-        "Sitting": 76.01476014760148,
+        "Sitting": 100.0,
         "Standing": 99.4475138121547,
         "Walking": 50.588235294117645
       },
@@ -269,10 +269,10 @@
         ],
         "matrix": [
           [
-            1,
             0,
-            206,
-            64,
+            0,
+            252,
+            0,
             0,
             0
           ],
@@ -297,10 +297,10 @@
       "agreement_with_tflite_fp32_percent": 100.0
     },
     "tflite_int8_dynamic": {
-      "accuracy_percent": 75.56270096463022,
-      "macro_f1_percent_recorded_activities": 79.10272090056681,
+      "accuracy_percent": 85.7379767827529,
+      "macro_f1_percent_recorded_activities": 88.79655278547246,
       "per_activity_recall_percent": {
-        "Sitting": 75.64575645756457,
+        "Sitting": 100.0,
         "Standing": 99.4475138121547,
         "Walking": 50.0
       },
@@ -320,10 +320,10 @@
         ],
         "matrix": [
           [
-            1,
             0,
-            205,
-            65,
+            0,
+            252,
+            0,
             0,
             0
           ],
@@ -345,13 +345,13 @@
           ]
         ]
       },
-      "agreement_with_tflite_fp32_percent": 99.67845659163987
+      "agreement_with_tflite_fp32_percent": 99.83416252072969
     },
     "tflite_int8_full": {
-      "accuracy_percent": 75.88424437299035,
-      "macro_f1_percent_recorded_activities": 79.46130943549264,
+      "accuracy_percent": 85.7379767827529,
+      "macro_f1_percent_recorded_activities": 88.79655278547246,
       "per_activity_recall_percent": {
-        "Sitting": 76.38376383763837,
+        "Sitting": 100.0,
         "Standing": 99.4475138121547,
         "Walking": 50.0
       },
@@ -371,11 +371,11 @@
         ],
         "matrix": [
           [
-            1,
             0,
-            207,
-            62,
-            1,
+            0,
+            252,
+            0,
+            0,
             0
           ],
           [
@@ -396,8 +396,8 @@
           ]
         ]
       },
-      "agreement_with_tflite_fp32_percent": 99.19614147909968
+      "agreement_with_tflite_fp32_percent": 99.50248756218906
     }
   },
-  "predictions_sha256": "0bc27e666349f1263552e9a0fcadbd13bd3a08fc410a3bdbd6ef75d1c60ee580"
+  "predictions_sha256": "4c53607f4eb69061102ea7534a9071bfeaa6708e593cc0e482dc3727143f3102"
 }
