@@ -4,7 +4,7 @@
 
 ## 방법
 
-- 변환: 기존 INT8 실수 입출력 모델(`int8_float_io`)과 같은 설정·같은 보정 구간 300개. TensorFlow의 `QuantizationDebugger` 제외 연산 기능으로 지정 연산만 float32로 남겼습니다. ([변환 스크립트](../scripts/selective_quantize_wisdm.py))
+- 변환: 기존 INT8 실수 입출력 모델(`int8_float_io`)과 같은 설정·같은 보정 구간 300개. TensorFlow의 `QuantizationDebugger` 제외 연산 기능으로 지정 연산만 float32로 남겼습니다. ([변환 스크립트](../scripts/selective_quantize.py))
 - 측정: [원인 분석 측정 스크립트](../scripts/benchmark_cause.py)에 추가 모델 옵션(`--extra-result`)을 더해 기존 모델과 함께 측정했습니다. 모델 8개 × 기본 가속 켬/끔 × 스레드 2 × 3회 반복 = 96회, 배치 1·워밍업 50·1,000회 호출. 반복 간 차이는 모든 조건에서 1% 이내였습니다.
 
 | 모델 | float32로 남긴 연산 | 파일 (KiB) | 정확도 | FP32와 같은 답 |
@@ -47,7 +47,7 @@
 ### 재현 명령
 
 ```bash
-.venv/bin/python scripts/selective_quantize_wisdm.py --output results/<날짜>-macos-wisdm-selective-quant
+.venv/bin/python scripts/selective_quantize.py --dataset wisdm --output results/<날짜>-macos-wisdm-selective-quant
 S=results/<날짜>-macos-wisdm-selective-quant
 .venv/bin/python scripts/benchmark_cause.py --dataset wisdm --output results/<날짜>-macos-wisdm-selective-cause \
   --float-io-result results/2026-11-28-macos-wisdm-int8-float-io \

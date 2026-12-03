@@ -1,13 +1,13 @@
-"""Selective INT8 quantization of the WISDM model: keep chosen ops in float32.
+"""Selective INT8 quantization of the WISDM or PAMAP2 model: keep chosen ops in float32.
 
 Cause-analysis follow-up. The INT8 models were slower than FP32 and operator profiling
 showed LayerNormalization SQUARED_DIFFERENCE (and BATCH_MATMUL, SOFTMAX) running outside
 the CPU delegate. This script builds INT8 models with float32 input/output (same setting
-and the same 300 calibration windows as int8_float_io) but leaves the listed ops unquantized,
-then evaluates every model on the full test set.
+and the same 300 calibration windows as the existing INT8 model) but leaves the listed ops
+unquantized, then evaluates every model on the full test set.
 
 Variants:
-  sel_none     : nothing excluded (control; should behave like int8_float_io)
+  sel_none     : nothing excluded (control; should predict like the existing INT8 model)
   sel_sqdiff   : SQUARED_DIFFERENCE kept in float32
   sel_outside  : SQUARED_DIFFERENCE, BATCH_MATMUL, SOFTMAX kept in float32
 """
@@ -27,6 +27,14 @@ VARIANTS = {
     'sel_sqdiff': ['SQUARED_DIFFERENCE'],
     'sel_outside': ['SQUARED_DIFFERENCE', 'BATCH_MATMUL', 'SOFTMAX'],
 }
+DATASETS = {
+    'wisdm': {'prep': ('configs/wisdm-preprocessing.json', 'output_directory'),
+              'model': 'configs/wisdm-model.json',
+              'quant_result': 'results/2026-11-10-macos-wisdm-quantization'},
+    'pamap2': {'prep': ('configs/pamap2.json', 'processed_directory'),
+               'model': 'configs/pamap2-model.json',
+               'quant_result': 'results/2026-11-10-macos-pamap2-models'},
+}
 
 
 def digest(path):
@@ -37,31 +45,37 @@ def digest(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--dataset', choices=sorted(DATASETS), required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--quant-result', type=Path, default=Path('results/2026-11-10-macos-wisdm-quantization'))
-    parser.add_argument('--float-io-result', type=Path, default=Path('results/2026-11-28-macos-wisdm-int8-float-io'))
+    parser.add_argument('--quant-result', type=Path, help='기본값: 데이터셋별 Mac 양자화 기록')
+    parser.add_argument('--float-io-result', type=Path,
+                        help='비교할 INT8 실수 입출력 모델 기록(WISDM). 없으면 기존 INT8 입출력 예측과 비교')
     args = parser.parse_args()
     if sys.prefix == sys.base_prefix:
         raise ValueError('프로젝트 가상환경의 Python으로 실행해주세요.')
     resolve = lambda p: p if p.is_absolute() else ROOT / p
-    output, quant_dir, float_io_dir = resolve(args.output), resolve(args.quant_result), resolve(args.float_io_result)
-    paths = {name: ROOT / f'models/wisdm_transformer_{name}.tflite' for name in VARIANTS}
+    spec = DATASETS[args.dataset]
+    output = resolve(args.output)
+    quant_dir = resolve(args.quant_result or Path(spec['quant_result']))
+    float_io_dir = resolve(args.float_io_result) if args.float_io_result else None
+    paths = {name: ROOT / f'models/{args.dataset}_transformer_{name}.tflite' for name in VARIANTS}
     if (output.exists() and any(output.iterdir())) or any(p.exists() for p in paths.values()):
         raise ValueError('기존 결과나 모델이 있습니다. 다른 --output 경로를 쓰거나 기존 파일을 먼저 확인해주세요.')
 
-    config = json.loads((ROOT / 'configs/wisdm-preprocessing.json').read_text(encoding='utf-8'))
-    model_config = json.loads((ROOT / 'configs/wisdm-model.json').read_text(encoding='utf-8'))
-    labels = json.loads((ROOT / 'configs/wisdm-data.json').read_text(encoding='utf-8'))['label_order']
-    prepared = ROOT / config['output_directory']
+    prep_file, prep_key = spec['prep']
+    prepared = ROOT / json.loads((ROOT / prep_file).read_text(encoding='utf-8'))[prep_key]
+    model_config = json.loads((ROOT / spec['model']).read_text(encoding='utf-8'))
     preparation = json.loads((prepared / 'preprocessing-summary.json').read_text(encoding='utf-8'))
     for name, expected in preparation['artifact_sha256'].items():
         if digest(prepared / name) != expected:
             raise ValueError(f'전처리 산출물 해시가 다릅니다: {name}')
     quant = json.loads((quant_dir / 'metrics.json').read_text(encoding='utf-8'))
-    float_io = json.loads((float_io_dir / 'metrics.json').read_text(encoding='utf-8'))
     keras_path = ROOT / model_config['local_path']
-    if digest(keras_path) != quant['source_keras_sha256']:
+    keras_sha = model_config['sha256']
+    if digest(keras_path) != keras_sha:
         raise ValueError('원본 Keras 모델 해시가 기록과 다릅니다.')
+    if digest(quant_dir / 'predictions.csv') != quant['predictions_sha256']:
+        raise ValueError('기존 양자화 예측 기록 해시가 다릅니다.')
 
     os.environ['KERAS_BACKEND'] = 'tensorflow'
     os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
@@ -86,9 +100,16 @@ def main():
         raise ValueError('보정 구간이 기존 INT8 변환 기록과 다릅니다.')
     with (quant_dir / 'predictions.csv').open(newline='', encoding='utf-8') as stream:
         prior = list(csv.DictReader(stream))
-    fp32_pred = np.array([int(r['fp32_label']) for r in prior])
-    with (float_io_dir / 'predictions.csv').open(newline='', encoding='utf-8') as stream:
-        float_io_pred = np.array([int(r['int8_float_io']) for r in csv.DictReader(stream)])
+    fp32_pred = np.array([int(r['fp32_label' if 'fp32_label' in r else 'fp32']) for r in prior])
+    if float_io_dir:
+        reference_name = 'int8_float_io'
+        reference_sha = json.loads((float_io_dir / 'metrics.json').read_text(encoding='utf-8'))['sha256']
+        with (float_io_dir / 'predictions.csv').open(newline='', encoding='utf-8') as stream:
+            reference_pred = np.array([int(r['int8_float_io']) for r in csv.DictReader(stream)])
+    else:
+        reference_name = 'int8_full'
+        reference_sha = quant['variants']['int8_full']['sha256']
+        reference_pred = np.array([int(r['int8_full']) for r in prior])
 
     def representative_data():
         for i in selected:
@@ -98,7 +119,7 @@ def main():
                                     compile=False, safe_mode=True)
     output.mkdir(parents=True, exist_ok=True)
     summary = {}
-    with tempfile.TemporaryDirectory(prefix='wisdm-selective-', dir=ROOT / 'models') as temporary:
+    with tempfile.TemporaryDirectory(prefix=f'{args.dataset}-selective-', dir=ROOT / 'models') as temporary:
         export = Path(temporary) / 'saved_model'
         model.export(str(export), format='tf_saved_model', verbose=False)
         for name, denied in VARIANTS.items():
@@ -122,7 +143,8 @@ def main():
             ops = Counter(op['op_name'] for op in op_details)
             denied_dtypes = sorted({f"{op['op_name']}:{dtype_of[i]}" for op in op_details
                                     if op['op_name'] in denied for i in op['outputs'] if i >= 0})
-            scores = np.empty((len(inputs), len(labels)), dtype=np.float32)
+            n_labels = int(out['shape'][-1])
+            scores = np.empty((len(inputs), n_labels), dtype=np.float32)
             for i in range(len(inputs)):
                 interpreter.set_tensor(inp['index'], inputs[i:i + 1])
                 interpreter.invoke()
@@ -135,10 +157,10 @@ def main():
                 writer.writerow(['test_index', 'true_label', name])
                 writer.writerows((i, int(truth[i]), int(prediction[i])) for i in range(len(truth)))
             report = {
-                'variant': name, 'float32_kept_ops': denied,
+                'dataset': args.dataset, 'variant': name, 'float32_kept_ops': denied,
                 'purpose': 'Selective INT8 quantization: listed ops left unquantized; float32 model input/output.',
                 'platform': platform.platform(), 'tensorflow': tf.__version__,
-                'source_keras_sha256': quant['source_keras_sha256'],
+                'source_keras_sha256': keras_sha,
                 'calibration': {'windows': len(selected), 'matches_existing_int8_record': True},
                 'model_bytes': paths[name].stat().st_size, 'kib': paths[name].stat().st_size / 1024,
                 'sha256': digest(paths[name]),
@@ -146,17 +168,17 @@ def main():
                 'tensor_dtype_counts': dict(Counter(dtype_of.values())),
                 'kept_op_output_dtypes': denied_dtypes,
                 'accuracy_percent': float(accuracy_score(truth, prediction) * 100),
-                'macro_f1_percent': float(f1_score(truth, prediction, labels=np.arange(len(labels)),
+                'macro_f1_percent': float(f1_score(truth, prediction, labels=np.arange(n_labels),
                                                    average='macro', zero_division=0) * 100),
                 'correct': int((prediction == truth).sum()),
                 'agreement_with_fp32_percent': float((prediction == fp32_pred).mean() * 100),
-                'agreement_with_int8_float_io_percent': float((prediction == float_io_pred).mean() * 100),
-                'int8_float_io_sha256': float_io['sha256'],
+                'reference_int8_model': reference_name, 'reference_int8_sha256': reference_sha,
+                'agreement_with_reference_int8_percent': float((prediction == reference_pred).mean() * 100),
             }
             report['predictions_sha256'] = digest(folder / 'predictions.csv')
             (folder / 'metrics.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
             summary[name] = {k: report[k] for k in ('kib', 'accuracy_percent', 'correct', 'agreement_with_fp32_percent',
-                                                    'agreement_with_int8_float_io_percent', 'kept_op_output_dtypes')}
+                                                    'agreement_with_reference_int8_percent', 'kept_op_output_dtypes')}
             summary[name]['delegate_partitions'] = int(ops.get('DELEGATE', 0))
             print(json.dumps(summary[name], ensure_ascii=False), flush=True)
     (output / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
