@@ -1,0 +1,53 @@
+{
+  "dataset": "wisdm",
+  "variant": "sel_sqdiff",
+  "float32_kept_ops": [
+    "SQUARED_DIFFERENCE"
+  ],
+  "purpose": "Selective INT8 quantization: listed ops left unquantized; float32 model input/output.",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "tensorflow": "2.21.0",
+  "source_keras_sha256": "c4b50d393409c73e1d259d7f21485e7a9c0e9f9d6f2c43cdd6f4cefb06d654a6",
+  "calibration": {
+    "windows": 300,
+    "matches_existing_int8_record": true
+  },
+  "model_bytes": 120848,
+  "kib": 118.015625,
+  "sha256": "f131304d4f8d34bc66a54e73d9b439df205c65337fb7dc368a77e8d6b88313f0",
+  "op_counts": {
+    "ADD": 23,
+    "BATCH_MATMUL": 4,
+    "CONV_2D": 1,
+    "DELEGATE": 15,
+    "DEQUANTIZE": 9,
+    "EXPAND_DIMS": 1,
+    "FULLY_CONNECTED": 13,
+    "GELU": 2,
+    "MEAN": 9,
+    "MUL": 14,
+    "NEG": 4,
+    "QUANTIZE": 9,
+    "RESHAPE": 9,
+    "RSQRT": 4,
+    "SOFTMAX": 3,
+    "SQUARED_DIFFERENCE": 4,
+    "TRANSPOSE": 10
+  },
+  "tensor_dtype_counts": {
+    "float32": 18,
+    "int32": 16,
+    "int8": 139
+  },
+  "kept_op_output_dtypes": [
+    "SQUARED_DIFFERENCE:float32"
+  ],
+  "accuracy_percent": 96.73385591638672,
+  "macro_f1_percent": 95.38867658500303,
+  "correct": 5183,
+  "agreement_with_fp32_percent": 99.70138111235536,
+  "reference_int8_model": "int8_float_io",
+  "reference_int8_sha256": "fbe23fe20fb2a97950a6cbeb9efc95a674b250dc09d4c818c5052fde89098432",
+  "agreement_with_reference_int8_percent": 99.98133631952221,
+  "predictions_sha256": "4cd5975ff261b0c0362ba351388dd71eb31fe397042d1140ddd7385dc73667e4"
+}
